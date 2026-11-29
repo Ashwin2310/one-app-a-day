@@ -115,5 +115,14 @@
     "category": "problem-solving",
     "path": "apps/2026-11-28/",
     "has_screenshot": true
+  },
+  {
+    "day": 14,
+    "date": "2026-11-29",
+    "title": "Lathewell",
+    "tagline": "Engrave guilloch\u00e9 rosettes and borders in your browser, then export crisp vector SVG.",
+    "category": "design",
+    "path": "apps/2026-11-29/",
+    "has_screenshot": true
   }
 ]
