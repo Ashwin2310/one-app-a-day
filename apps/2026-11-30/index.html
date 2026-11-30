@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ringtally: every subscription renewal on one year ring</title>
+  <meta name="description" content="Ringtally plots every subscription charge for the next 12 months on a ring, warns before trials convert, ranks services by cost per use and shows what cancelling saves.">
+  <meta name="theme-color" content="#0E1116">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="logo" aria-hidden="true"></span>
+      <div>
+        <h1>Ringtally</h1>
+        <p>Every renewal, one ring</p>
+      </div>
+    </div>
+    <div class="actions">
+      <label class="select-wrap">
+        <span class="sr-only">Currency</span>
+        <select id="currency">
+          <option value="GBP">£ GBP</option>
+          <option value="USD">$ USD</option>
+          <option value="EUR">€ EUR</option>
+          <option value="INR">₹ INR</option>
+          <option value="JPY">¥ JPY</option>
+        </select>
+      </label>
+      <button type="button" class="btn" id="icsBtn">Calendar<span class="wide"> (.ics)</span></button>
+      <button type="button" class="btn ghost" id="csvBtn">CSV</button>
+      <button type="button" class="btn ghost" id="resetBtn">Reset</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="stats" aria-label="Totals">
+      <div class="stat"><span class="label">Per month</span><strong id="statMonth">0</strong><small id="statMonthNote">active services</small></div>
+      <div class="stat"><span class="label">Next 12 months</span><strong id="statYear">0</strong><small>projected charges</small></div>
+      <div class="stat"><span class="label">Next 30 days</span><strong id="statSoon">0</strong><small id="statSoonNote">charges</small></div>
+      <div class="stat hot"><span class="label">Heaviest month</span><strong id="statPeak">-</strong><small id="statPeakNote"></small></div>
+    </section>
+
+    <div class="grid">
+      <section class="panel ring-panel" aria-labelledby="ringTitle">
+        <div class="panel-head">
+          <h2 id="ringTitle">The next 12 months</h2>
+          <p class="hint">Each dot is one charge. Bigger dot, bigger bill.</p>
+        </div>
+        <div class="ring-box">
+          <svg id="ring" viewBox="0 0 600 600" role="group" aria-label="Year ring of upcoming charges"></svg>
+          <div class="ring-center" aria-live="polite">
+            <span id="centerLabel">Next 12 months</span>
+            <strong id="centerValue">0</strong>
+            <small id="centerNote">tap a month or a dot</small>
+          </div>
+          <div class="tip" id="tip" role="status" hidden></div>
+        </div>
+        <div class="bars" id="bars" role="list" aria-label="Charges per month"></div>
+        <ul class="legend" id="legend" aria-label="Categories"></ul>
+      </section>
+
+      <div class="side">
+        <section class="panel" aria-labelledby="radarTitle">
+          <div class="panel-head">
+            <h2 id="radarTitle">Renewal radar</h2>
+            <p class="hint">Next 30 days</p>
+          </div>
+          <ol class="radar" id="radar"></ol>
+        </section>
+
+        <section class="panel savings" id="savings" aria-live="polite">
+          <h2>Cancel simulator</h2>
+          <p id="savingsText">Tick <em>cancel</em> on any service in the cut list to see what you would keep.</p>
+          <div class="save-nums" id="saveNums" hidden>
+            <div><strong id="saveMonth">0</strong><small>per month</small></div>
+            <div><strong id="saveYear">0</strong><small>per year</small></div>
+            <div><strong id="saveFive">0</strong><small>in 5 years at 5%</small></div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <section class="panel" aria-labelledby="cutTitle">
+      <div class="panel-head">
+        <h2 id="cutTitle">Cut list</h2>
+        <p class="hint">Ranked by value score: cost per use weighted with monthly cost. Worst value first.</p>
+      </div>
+      <div class="table-wrap">
+        <table class="cut">
+          <thead>
+            <tr><th scope="col">#</th><th scope="col">Service</th><th scope="col">Per month</th><th scope="col">Uses / mo</th><th scope="col">Per use</th><th scope="col">Next charge</th><th scope="col">Cancel</th><th scope="col"><span class="sr-only">Delete</span></th></tr>
+          </thead>
+          <tbody id="cutBody"></tbody>
+        </table>
+      </div>
+      <p class="empty" id="emptyNote" hidden>No subscriptions yet. Add your first one below.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="overlapTitle">
+      <div class="panel-head">
+        <h2 id="overlapTitle">Overlaps</h2>
+        <p class="hint">Services that do the same job. Rotate them instead of stacking.</p>
+      </div>
+      <ul class="overlaps" id="overlaps"></ul>
+    </section>
+
+    <section class="panel" aria-labelledby="addTitle">
+      <div class="panel-head">
+        <h2 id="addTitle">Add a subscription</h2>
+        <p class="hint">Saved in this browser only.</p>
+      </div>
+      <form id="addForm" class="add" novalidate>
+        <label>Name<input id="fName" name="name" maxlength="40" autocomplete="off" placeholder="e.g. Pixelbox" required></label>
+        <label>Price<input id="fPrice" name="price" inputmode="decimal" placeholder="9.99" required></label>
+        <label>Billed
+          <select id="fCycle" name="cycle">
+            <option value="monthly">Monthly</option>
+            <option value="yearly">Yearly</option>
+            <option value="quarterly">Quarterly</option>
+            <option value="weekly">Weekly</option>
+          </select>
+        </label>
+        <label>Next charge<input id="fNext" name="next" type="date" required></label>
+        <label>Category
+          <select id="fCat" name="category"></select>
+        </label>
+        <label>Uses per month<input id="fUses" name="uses" type="number" min="0" max="999" step="1" value="4"></label>
+        <label>Free trial ends <span class="opt">(optional)</span><input id="fTrial" name="trial" type="date"></label>
+        <button type="submit" class="btn primary">Add to ring</button>
+        <p class="err" id="formErr" role="alert"></p>
+      </form>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" hidden><span id="toastText"></span><button type="button" class="link" id="toastUndo">Undo</button></div>
+
+  <footer class="foot">Ringtally runs entirely in your browser. Nothing is uploaded.</footer>
+</body>
+</html>

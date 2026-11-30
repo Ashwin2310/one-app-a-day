@@ -124,5 +124,14 @@
     "category": "design",
     "path": "apps/2026-11-29/",
     "has_screenshot": true
+  },
+  {
+    "day": 15,
+    "date": "2026-11-30",
+    "title": "Ringtally",
+    "tagline": "A subscription tracker that maps every renewal on a year ring and finds what to cut.",
+    "category": "utility",
+    "path": "apps/2026-11-30/",
+    "has_screenshot": true
   }
 ]
