@@ -133,5 +133,14 @@
     "category": "utility",
     "path": "apps/2026-11-30/",
     "has_screenshot": true
+  },
+  {
+    "day": 16,
+    "date": "2026-12-01",
+    "title": "Tallyknot",
+    "tagline": "Log a group trip's expenses, then settle every debt in the fewest possible payments.",
+    "category": "problem-solving",
+    "path": "apps/2026-12-01/",
+    "has_screenshot": true
   }
 ]

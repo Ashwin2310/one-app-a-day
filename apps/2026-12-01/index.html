@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tallyknot · Settle group debts in the fewest payments</title>
+  <meta name="description" content="Log a group trip's expenses and Tallyknot settles every debt in the mathematically fewest payments, with an animated debt graph and the proof on screen.">
+  <meta name="theme-color" content="#F4EFE6">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the settlement</a>
+  <header class="top">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 28c6-14 18-14 24 0M8 12c6 14 18 14 24 0" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><circle cx="8" cy="12" r="3.4"/><circle cx="32" cy="28" r="3.4"/></svg>
+      <div>
+        <h1>Tallyknot</h1>
+        <p class="sub">Settle a group's debts in the fewest possible payments</p>
+      </div>
+    </div>
+    <div class="trip-controls">
+      <label class="field inline"><span>Trip</span><input id="trip" maxlength="40" autocomplete="off"></label>
+      <label class="field inline cur"><span>Currency</span><input id="currency" maxlength="3" autocomplete="off"></label>
+      <button type="button" class="btn ghost" id="reset">Sample</button>
+      <button type="button" class="btn ghost" id="clear">Clear</button>
+    </div>
+  </header>
+
+  <section class="score" aria-label="Payment counts">
+    <div class="tile">
+      <span class="t-label">Naive</span>
+      <span class="t-num" id="s-naive">0</span>
+      <span class="t-note">pay back every receipt</span>
+    </div>
+    <div class="tile">
+      <span class="t-label">Greedy</span>
+      <span class="t-num" id="s-greedy">0</span>
+      <span class="t-note" id="s-greedy-note">largest pays largest</span>
+    </div>
+    <div class="tile best">
+      <span class="t-label">Tallyknot <span class="star" aria-hidden="true">★</span></span>
+      <span class="t-num" id="s-best">0</span>
+      <span class="t-note" id="s-saved">fewest possible</span>
+    </div>
+    <div class="tile">
+      <span class="t-label">Total spent</span>
+      <span class="t-num money-num" id="s-spent">0</span>
+      <span class="t-note" id="s-moved">changes hands</span>
+    </div>
+  </section>
+
+  <div class="layout">
+    <main id="main" class="results">
+      <section class="card graph-card" aria-labelledby="graph-title">
+        <div class="card-head">
+          <h2 id="graph-title">Debt graph</h2>
+          <div class="toggle" role="group" aria-label="Graph view">
+            <button type="button" data-view="before" aria-pressed="false">Before</button>
+            <button type="button" data-view="after" aria-pressed="true">After</button>
+          </div>
+        </div>
+        <div id="graph-wrap" class="graph-wrap">
+          <svg id="graph" role="img" aria-labelledby="graph-caption" viewBox="0 0 600 420">
+            <defs>
+              <marker id="arrow-best" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D2433"/></marker>
+              <marker id="arrow-naive" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9AA1AE"/></marker>
+            </defs>
+            <g class="edges"></g>
+            <g class="nodes"></g>
+            <g class="labels"></g>
+          </svg>
+          <p id="graph-empty" class="graph-empty" hidden>All square. Add an expense to see who owes whom.</p>
+        </div>
+        <p id="graph-caption" class="caption"></p>
+      </section>
+
+      <div class="pair">
+        <section class="card" aria-labelledby="plan-title">
+          <div class="card-head">
+            <h2 id="plan-title">Settlement plan</h2>
+            <button type="button" class="btn" id="copy">Copy plan</button>
+          </div>
+          <p class="muted small" id="plan-progress"></p>
+          <ul id="plan" class="plan"></ul>
+          <p id="plan-status" class="sr" aria-live="polite"></p>
+        </section>
+        <section class="card" aria-labelledby="bal-title">
+          <div class="card-head"><h2 id="bal-title">Balances</h2><span class="legend"><i class="pos"></i>owed <i class="neg"></i>owes</span></div>
+          <ul id="bars" class="bars"></ul>
+        </section>
+      </div>
+
+      <section class="card why" aria-labelledby="why-title">
+        <h2 id="why-title">Why?</h2>
+        <div id="why-body"></div>
+      </section>
+    </main>
+
+    <aside class="side" aria-label="Trip details">
+      <section class="card" aria-labelledby="people-title">
+        <div class="card-head"><h2 id="people-title">People <span class="count" id="people-count">0</span></h2></div>
+        <ul id="people" class="people"></ul>
+        <form id="person-form" class="row">
+          <label class="sr" for="new-person">New person's name</label>
+          <input id="new-person" placeholder="Add a person" maxlength="24" autocomplete="off">
+          <button class="btn" type="submit">Add</button>
+        </form>
+        <p id="people-hint" class="hint" aria-live="polite"></p>
+      </section>
+
+      <section class="card" aria-labelledby="form-title">
+        <h2 id="form-title">Add expense</h2>
+        <form id="expense-form" novalidate>
+          <div class="grid2">
+            <label class="field"><span>What</span><input id="f-what" placeholder="Taxi to the station" maxlength="40" autocomplete="off"></label>
+            <label class="field"><span>Amount</span><input id="f-amount" inputmode="decimal" placeholder="36.00" autocomplete="off"></label>
+          </div>
+          <label class="field"><span>Paid by</span><select id="f-payer"></select></label>
+          <fieldset class="field">
+            <legend>Split between <button type="button" class="link" id="f-all">all / none</button></legend>
+            <div id="f-who" class="chips-row"></div>
+          </fieldset>
+          <fieldset class="field split">
+            <legend>How</legend>
+            <label class="radio"><input type="radio" name="split" value="equal" checked> Equally</label>
+            <label class="radio"><input type="radio" name="split" value="shares"> By shares</label>
+          </fieldset>
+          <div id="f-shares" class="shares" hidden></div>
+          <p id="f-error" class="error" role="alert" hidden></p>
+          <div class="row">
+            <button class="btn primary" type="submit" id="f-submit">Add expense</button>
+            <button class="btn ghost" type="button" id="f-cancel" hidden>Cancel</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card" aria-labelledby="exp-title">
+        <div class="card-head"><h2 id="exp-title">Expenses <span class="count" id="exp-count">0</span></h2><span class="money muted" id="exp-total"></span></div>
+        <ul id="expenses" class="expenses"></ul>
+      </section>
+    </aside>
+  </div>
+
+  <footer class="foot">Everything stays in your browser. No accounts, no network requests. Tallyknot · One App a Day</footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

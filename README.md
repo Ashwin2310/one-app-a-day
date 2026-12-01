@@ -2,10 +2,11 @@
 
 A new single-page web app every day: algorithms and in-browser AI, creative design tools, and everyday utilities with extra features. Each one comes with a write-up explaining the problem and how the app solves it.
 
-**[Browse the live gallery](https://ashwin2310.github.io/one-app-a-day/)** · 15 apps so far
+**[Browse the live gallery](https://ashwin2310.github.io/one-app-a-day/)** · 16 apps so far
 
 | Day | Date | App | Category | Links |
 |---:|---|---|---|---|
+| 16 | 2026-12-01 | **Tallyknot**<br><sub>Log a group trip's expenses, then settle every debt in the fewest possible payments.</sub> | 🧠 Problem solving / AI | [Demo](https://ashwin2310.github.io/one-app-a-day/apps/2026-12-01/) · [Write-up](apps/2026-12-01/README.md) |
 | 15 | 2026-11-30 | **Ringtally**<br><sub>A subscription tracker that maps every renewal on a year ring and finds what to cut.</sub> | 🛠️ Utility | [Demo](https://ashwin2310.github.io/one-app-a-day/apps/2026-11-30/) · [Write-up](apps/2026-11-30/README.md) |
 | 14 | 2026-11-29 | **Lathewell**<br><sub>Engrave guilloché rosettes and borders in your browser, then export crisp vector SVG.</sub> | 🎨 Design | [Demo](https://ashwin2310.github.io/one-app-a-day/apps/2026-11-29/) · [Write-up](apps/2026-11-29/README.md) |
 | 13 | 2026-11-28 | **Hearthsplit**<br><sub>Split rent across unequal rooms so nobody would rather swap, with the proof on screen.</sub> | 🧠 Problem solving / AI | [Demo](https://ashwin2310.github.io/one-app-a-day/apps/2026-11-28/) · [Write-up](apps/2026-11-28/README.md) |
