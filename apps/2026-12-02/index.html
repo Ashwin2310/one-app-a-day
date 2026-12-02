@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quiltmark · seamless Truchet pattern studio</title>
+  <meta name="description" content="Stitch seamless Truchet patterns tile by tile, then export them as SVG, PNG or a ready-to-paste CSS background.">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#E8B65A"/><path d="M20 0A20 20 0 0 1 0 20M40 20A20 20 0 0 0 20 40" fill="none" stroke="#101217" stroke-width="6"/></svg>
+      <div>
+        <h1>Quiltmark</h1>
+        <p class="sub">seamless Truchet pattern studio</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button type="button" id="surprise" class="btn btn-primary">Surprise me</button>
+      <button type="button" id="reset" class="btn">Reset</button>
+      <label class="switch"><input type="checkbox" id="repeats" checked> <span>Show repeats</span></label>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="stage-wrap" aria-label="Pattern stage">
+      <div class="stage" id="stage" tabindex="0" role="application"
+           aria-label="Pattern tiles. Use arrow keys to move, Enter or Space to turn a tile."
+           aria-describedby="status"></div>
+      <p class="status" id="status" aria-live="polite"></p>
+    </section>
+
+    <aside class="panel" aria-label="Pattern controls">
+      <fieldset class="group">
+        <legend>Motif</legend>
+        <div class="motifs" id="motifs"></div>
+      </fieldset>
+
+      <fieldset class="group">
+        <legend>Symmetry</legend>
+        <div class="seg" id="symmetry"></div>
+      </fieldset>
+
+      <fieldset class="group">
+        <legend>Palette</legend>
+        <div class="chips" id="presets"></div>
+        <div class="colors">
+          <label class="color"><input type="color" id="bg"><span>Background</span></label>
+          <label class="color"><input type="color" id="ink"><span>Ink</span></label>
+          <label class="color"><input type="color" id="accent"><span>Accent</span></label>
+          <label class="color"><input type="color" id="alt"><span>Alt bg</span></label>
+        </div>
+        <label class="check"><input type="checkbox" id="twoTone"> <span>Two-tone checker background</span></label>
+      </fieldset>
+
+      <fieldset class="group">
+        <legend>Shape</legend>
+        <div class="sliders">
+          <label class="slider"><span>Grid <output id="gridOut"></output></span><input type="range" id="grid" min="4" max="16" step="2"></label>
+          <label class="slider"><span>Weight <output id="weightOut"></output></span><input type="range" id="weight" min="4" max="30" step="1"></label>
+          <label class="slider"><span>Accent <output id="accentPctOut"></output></span><input type="range" id="accentPct" min="0" max="60" step="1"></label>
+          <div class="slider seed-row">
+            <label for="seed"><span>Seed <output id="seedOut"></output></span></label>
+            <div class="seed-ctl">
+              <input type="range" id="seed" min="1" max="9999" step="1">
+              <button type="button" id="reroll" class="btn btn-icon" aria-label="New random seed" title="New random seed">&#x21bb;</button>
+            </div>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="group">
+        <legend>Export</legend>
+        <label class="slider"><span>Tile size <output id="tilePxOut"></output></span><input type="range" id="tilePx" min="12" max="96" step="4"></label>
+        <div class="exports">
+          <button type="button" class="btn" id="dlSvg">SVG</button>
+          <button type="button" class="btn" id="dlPng1">PNG 1x</button>
+          <button type="button" class="btn" id="dlPng3">PNG 3x</button>
+          <button type="button" class="btn btn-primary" id="copyCss">Copy CSS</button>
+        </div>
+        <label class="css-label" for="cssOut">CSS background rule</label>
+        <textarea id="cssOut" class="css-out" rows="4" readonly spellcheck="false"></textarea>
+      </fieldset>
+    </aside>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

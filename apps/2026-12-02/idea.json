@@ -1,0 +1,37 @@
+{
+  "title": "Quiltmark",
+  "tagline": "Stitch seamless Truchet patterns tile by tile, then export them as SVG, PNG or CSS.",
+  "problem": "Designers and developers constantly need a subtle repeating background for a landing page, slide or packaging, in their own brand colours. Pattern sites hand out fixed presets that rarely match the palette, often show a seam where the tile repeats, and lock the vector file behind a paywall. Drawing a tileable pattern by hand in a vector editor means fiddling with edge alignment for an hour.",
+  "audience": "Web designers, front-end developers and makers who want an original, on-brand repeating pattern without opening a vector editor.",
+  "solution": "Quiltmark builds patterns from Truchet tiles: small square motifs whose lines meet every edge at the same points, so any grid of them repeats with no seam. You pick a motif, palette, grid and symmetry, click individual tiles to turn them, and the stage shows your tile repeated on all sides so you can see it is seamless. One click gives you a clean SVG, a crisp PNG or a ready-to-paste CSS background.",
+  "how_it_works": [
+    "Every motif is drawn once in a unit square; its strokes and shapes touch the edges only at the corners or the edge midpoints, which is what makes any arrangement connect.",
+    "A seeded random generator (mulberry32) picks a rotation of 0, 90, 180 or 270 degrees for each cell, so the same seed always reproduces the same quilt.",
+    "Symmetry modes fill only one quadrant at random and mirror it, translating each rotation through a per-motif mirror table (corner motifs and edge motifs mirror differently).",
+    "The repeating unit is the whole N by N grid, emitted as one standalone SVG; the stage places eight copies around it with SVG <use> so seams would be visible instantly.",
+    "Exports reuse that SVG string: as a file download, as a URL-encoded data URI inside a CSS background rule, and rasterised through an offscreen canvas for PNG."
+  ],
+  "features": [
+    "Six seamless motifs: Arcs, Ribbons, Diagonals, Triangles, Fans and Half-moons",
+    "Click (or arrow keys plus Enter) to rotate any single tile; mirrored partners turn with it",
+    "Symmetry modes: none, mirror left-right, kaleidoscope (four-way) and checkerboard alternation",
+    "Palette controls for background, ink, accent and an optional second background for a checker",
+    "Accent ratio, stroke weight, grid size and seed sliders with live redraw",
+    "Curated presets plus a Surprise me button that rolls a whole new look",
+    "Export SVG, PNG at 1x or 3x, or copy a CSS background-image rule; work autosaves locally"
+  ],
+  "tech_highlights": [
+    "Pure SVG rendering with no libraries: motif functions return path strings for a unit tile, rotated with a single transform",
+    "Seeded PRNG keeps every pattern reproducible and shareable by its numbers",
+    "Mirror tables per motif kind keep chiral motifs consistent under reflection",
+    "PNG export rasterises the SVG through a Blob URL and canvas entirely offline",
+    "Roving keyboard cursor on the stage, so every tile is reachable without a mouse"
+  ],
+  "try_it": [
+    "Watch the Saltmarsh quilt load with its repeats ghosted around it: there is no seam anywhere.",
+    "Click a few tiles in the bright centre square and watch the lines re-route.",
+    "Switch Symmetry to Kaleidoscope, then press Surprise me a few times.",
+    "Pick your own ink and background colours, then press Copy CSS and paste it into any stylesheet."
+  ],
+  "linkedin_hook": "A 1704 idea by a French priest still makes the best seamless backgrounds, so I built a studio for it in one page of vanilla JS."
+}

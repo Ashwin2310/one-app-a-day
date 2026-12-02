@@ -142,5 +142,14 @@
     "category": "problem-solving",
     "path": "apps/2026-12-01/",
     "has_screenshot": true
+  },
+  {
+    "day": 17,
+    "date": "2026-12-02",
+    "title": "Quiltmark",
+    "tagline": "Stitch seamless Truchet patterns tile by tile, then export them as SVG, PNG or CSS.",
+    "category": "design",
+    "path": "apps/2026-12-02/",
+    "has_screenshot": true
   }
 ]
