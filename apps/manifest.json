@@ -151,5 +151,14 @@
     "category": "design",
     "path": "apps/2026-12-02/",
     "has_screenshot": true
+  },
+  {
+    "day": 18,
+    "date": "2026-12-04",
+    "title": "Gramfold",
+    "tagline": "Scale any recipe by servings, pan size or what's left in the fridge, in real kitchen units.",
+    "category": "utility",
+    "path": "apps/2026-12-04/",
+    "has_screenshot": true
   }
 ]

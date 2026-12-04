@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gramfold: scale any recipe in real kitchen units</title>
+  <meta name="description" content="Scale a recipe by servings, pan size or the one ingredient you are short of, and get measures you can actually spoon out, or grams.">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="#C2410C"/><path d="M16 2a14 14 0 0 1 0 28z" fill="#F6D58E"/><circle cx="16" cy="16" r="5" fill="#FBF6EE"/></svg>
+      <div>
+        <h1>Gramfold</h1>
+        <p class="sub">Scale any recipe by servings, pan size or what's left in the fridge.</p>
+      </div>
+    </div>
+    <div class="box">
+      <label for="library" class="sr-only">Recipe box</label>
+      <select id="library"></select>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel scale" aria-labelledby="scale-h">
+      <div class="row-head">
+        <h2 id="scale-h">Scale by</h2>
+        <div class="seg" role="group" aria-label="Scaling mode">
+          <button type="button" data-mode="servings">Servings</button>
+          <button type="button" data-mode="pan">Pan size</button>
+          <button type="button" data-mode="have">I only have…</button>
+        </div>
+      </div>
+
+      <div class="mode-body" id="mode-servings">
+        <div class="fields">
+          <label>Recipe serves <input id="sv-from" type="number" min="1" max="500" step="1" inputmode="numeric"></label>
+          <label>I want to serve <input id="sv-to" type="number" min="1" max="500" step="1" inputmode="numeric"></label>
+        </div>
+        <div class="chips" role="group" aria-label="Quick multipliers">
+          <button type="button" data-mult="0.5">½×</button>
+          <button type="button" data-mult="1">1×</button>
+          <button type="button" data-mult="1.5">1½×</button>
+          <button type="button" data-mult="2">2×</button>
+          <button type="button" data-mult="3">3×</button>
+        </div>
+      </div>
+
+      <div class="mode-body" id="mode-pan">
+        <div class="fields">
+          <label>Recipe's pan <select id="pan-from"></select></label>
+          <label>My pan <select id="pan-to"></select></label>
+        </div>
+      </div>
+
+      <div class="mode-body" id="mode-have">
+        <div class="fields">
+          <label class="wide">Limiting ingredient <select id="have-line"></select></label>
+          <label>Amount I have <input id="have-amt" type="number" min="0" step="any" inputmode="decimal"></label>
+          <label>Unit <select id="have-unit"></select></label>
+        </div>
+      </div>
+
+      <div class="factor-card">
+        <div class="factor">
+          <span class="factor-num" id="factor-num">×1</span>
+          <span class="factor-why" id="factor-why"></span>
+        </div>
+        <svg id="pans" class="pans" viewBox="0 0 320 150" role="img" aria-label="Pan comparison"></svg>
+      </div>
+
+      <div class="row-head">
+        <h2 id="out-h">Show as</h2>
+        <div class="seg" role="group" aria-label="Output units">
+          <button type="button" data-out="original">Original units</button>
+          <button type="button" data-out="us">US measures</button>
+          <button type="button" data-out="metric">Grams</button>
+        </div>
+      </div>
+
+      <ul class="result" id="result" aria-live="polite"></ul>
+      <div class="actions">
+        <button type="button" class="btn primary" id="copy">Copy scaled recipe</button>
+        <button type="button" class="btn" id="clear-ticks">Clear ticks</button>
+      </div>
+    </section>
+
+    <section class="panel editor" aria-labelledby="rec-h">
+      <h2 id="rec-h">Recipe</h2>
+      <label for="title" class="lbl">Title</label>
+      <input id="title" type="text" maxlength="80" autocomplete="off">
+      <label for="text" class="lbl">Ingredients, one per line</label>
+      <textarea id="text" rows="16" spellcheck="false"></textarea>
+      <p class="stat" id="stat"></p>
+      <div class="actions">
+        <button type="button" class="btn primary" id="save">Save to box</button>
+        <button type="button" class="btn" id="del">Delete</button>
+        <button type="button" class="btn" id="sample">Next sample</button>
+      </div>
+      <p class="confirm" id="confirm" hidden>
+        Delete this recipe from your box?
+        <button type="button" class="btn danger" id="del-yes">Delete</button>
+        <button type="button" class="btn" id="del-no">Keep</button>
+      </p>
+      <p class="hint">Understands 2, 1.5, 1/2, 1 1/2, ½ and ranges like 2-3, with cups, tbsp, tsp, g, kg, ml, l, oz, lb, sticks and pinches. Lines ending in “:” become headings.</p>
+    </section>
+  </main>
+
+  <footer class="foot">Densities are typical values for spooned-and-levelled ingredients; weigh when precision matters.</footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
