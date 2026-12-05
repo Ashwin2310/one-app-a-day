@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clearsit: clash-free exam timetables by graph colouring</title>
+  <meta name="description" content="Paste who takes which course and Clearsit builds a clash-free exam timetable with DSatur graph colouring and simulated annealing, right in your browser.">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="2" y="2" width="28" height="28" rx="8" fill="#1B2230"/>
+        <circle cx="11" cy="11" r="4" fill="#2F5BEA"/>
+        <circle cx="21" cy="11" r="4" fill="#0E9F6E"/>
+        <circle cx="16" cy="21.5" r="4" fill="#D97706"/>
+        <path d="M11 11L21 11M11 11L16 21.5M21 11L16 21.5" stroke="#F5F2EB" stroke-width="1.4" opacity=".7"/>
+      </svg>
+      <div>
+        <h1>Clearsit</h1>
+        <p class="sub">Clash-free exam timetables, solved by graph colouring.</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button type="button" id="replay" class="btn ghost">Replay solve</button>
+      <button type="button" id="export" class="btn primary">Export CSV</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="panel side" aria-labelledby="roster-h">
+      <div class="row-head">
+        <h2 id="roster-h">Roster</h2>
+        <span class="hint" id="roster-count"></span>
+      </div>
+      <label for="roster" class="sr-only">Roster, one student per line: Name: COURSE, COURSE</label>
+      <textarea id="roster" spellcheck="false" aria-describedby="roster-note"></textarea>
+      <p class="note" id="roster-note">One student per line: <code>Name: MATH, PHYS, ART</code></p>
+
+      <div class="settings">
+        <label class="field">
+          <span>Days</span>
+          <input type="number" id="days" min="1" max="10" step="1" inputmode="numeric">
+        </label>
+        <label class="field">
+          <span>Periods / day</span>
+          <select id="periods">
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Hall seats</span>
+          <input type="number" id="seats" min="1" max="5000" step="1" inputmode="numeric">
+        </label>
+      </div>
+      <div class="btn-row">
+        <button type="button" id="solve" class="btn primary">Solve</button>
+        <button type="button" id="sample" class="btn">Sample</button>
+        <button type="button" id="clear" class="btn">Clear</button>
+      </div>
+
+      <div class="finder">
+        <label for="find" class="label">Find a student</label>
+        <input type="search" id="find" list="names" placeholder="Type a name" autocomplete="off">
+        <datalist id="names"></datalist>
+        <ol id="week" class="week" aria-live="polite"></ol>
+      </div>
+    </aside>
+
+    <section class="content" aria-label="Timetable and conflict graph">
+      <div class="scores" id="scores" aria-live="polite"></div>
+      <div class="alert" id="alert" role="status" hidden></div>
+
+      <section class="panel" aria-labelledby="tt-h">
+        <div class="row-head">
+          <h2 id="tt-h">Timetable</h2>
+          <span class="hint">Click an exam to pin it to a sitting</span>
+        </div>
+        <div class="grid-wrap"><div id="grid" class="grid"></div></div>
+      </section>
+
+      <section class="panel" aria-labelledby="graph-h">
+        <div class="row-head">
+          <h2 id="graph-h">Conflict graph</h2>
+          <span class="hint">Linked courses share a student, so they can never share a sitting</span>
+        </div>
+        <div class="graph-box">
+          <svg id="graph" viewBox="0 0 720 420" role="img" aria-label="Conflict graph of courses"></svg>
+          <div id="tip" class="tip" hidden></div>
+        </div>
+        <p class="log" id="log" aria-live="polite"></p>
+        <div class="legend" id="legend"></div>
+      </section>
+    </section>
+  </main>
+
+  <dialog id="pin-dialog" class="dialog" aria-labelledby="pin-title">
+    <form method="dialog" id="pin-form">
+      <h2 id="pin-title">Pin exam</h2>
+      <p class="muted" id="pin-info"></p>
+      <label for="pin-slot" class="label">Sitting</label>
+      <select id="pin-slot"></select>
+      <p class="pin-error" id="pin-error" role="alert"></p>
+      <div class="btn-row">
+        <button type="submit" value="pin" class="btn primary" id="pin-ok">Pin here</button>
+        <button type="submit" value="unpin" class="btn" id="pin-remove">Unpin</button>
+        <button type="submit" value="cancel" class="btn ghost">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <footer class="foot">Runs entirely in your browser. Nothing is uploaded. DSatur + simulated annealing, written from scratch.</footer>
+</body>
+</html>

@@ -160,5 +160,14 @@
     "category": "utility",
     "path": "apps/2026-12-04/",
     "has_screenshot": true
+  },
+  {
+    "day": 19,
+    "date": "2026-12-05",
+    "title": "Clearsit",
+    "tagline": "Paste who takes what; graph colouring builds a clash-free exam timetable in seconds.",
+    "category": "problem-solving",
+    "path": "apps/2026-12-05/",
+    "has_screenshot": true
   }
 ]
