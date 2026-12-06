@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Driftquill · flow-field art studio</title>
+  <meta name="description" content="Comb a seeded noise field into evenly spaced flow lines, add swirls, pick a palette, then export plotter-ready SVG, high-resolution PNG or a share link.">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 40 40" aria-hidden="true">
+        <rect width="40" height="40" rx="10" fill="#F2B544"/>
+        <path d="M6 28c6-10 12 4 18-6s8-8 10-8M6 20c6-10 12 4 18-6s6-6 10-6M6 35c6-10 12 4 18-6s8-8 10-8" fill="none" stroke="#14161C" stroke-width="2.6" stroke-linecap="round"/>
+      </svg>
+      <div>
+        <h1>Driftquill</h1>
+        <p class="sub">flow-field art studio</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button type="button" id="randomize" class="btn btn-primary" title="Shortcut: R">Randomize seed</button>
+      <button type="button" id="replay" class="btn" title="Shortcut: Space">Replay</button>
+      <button type="button" id="reset" class="btn">Reset</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="stage-col" aria-label="Artwork">
+      <div class="stage" id="stage">
+        <div class="art" id="art">
+          <canvas id="canvas" role="img" aria-label="Flow-field artwork"></canvas>
+          <div class="swirl-layer" id="swirlLayer"></div>
+        </div>
+      </div>
+      <p class="stats" id="stats" aria-live="polite">Tracing…</p>
+      <p class="hint">Click the art to add a swirl · <kbd>Shift</kbd>-click for counter-clockwise · drag to move · double-click to flip · right-click or <kbd>Delete</kbd> to remove</p>
+      <div class="export-bar">
+        <button type="button" id="exportSvg" class="btn btn-primary" title="Shortcut: S">Export SVG</button>
+        <div class="png-group" role="group" aria-label="Export PNG">
+          <button type="button" id="exportPng" class="btn" title="Shortcut: P">Export PNG</button>
+          <label class="visually-hidden" for="pngScale">PNG scale</label>
+          <select id="pngScale" class="select select-sm">
+            <option value="1">1x</option>
+            <option value="2" selected>2x</option>
+            <option value="4">4x</option>
+          </select>
+        </div>
+        <button type="button" id="copyLink" class="btn">Copy link</button>
+      </div>
+    </section>
+
+    <aside class="panel" aria-label="Controls">
+      <div class="group">
+        <div class="row-2">
+          <div class="field">
+            <label for="seed">Seed</label>
+            <div class="seed-row">
+              <input id="seed" class="input mono" type="text" inputmode="numeric" maxlength="6" autocomplete="off">
+              <button type="button" id="dice" class="btn btn-icon" aria-label="Random seed">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.5" cy="8.5" r="1.6" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="format">Format</label>
+            <select id="format" class="select"></select>
+          </div>
+        </div>
+      </div>
+
+      <fieldset class="group">
+        <legend>Field</legend>
+        <div id="fieldSliders"></div>
+        <div class="swirl-row">
+          <span id="swirlCount" class="muted">No swirls</span>
+          <div>
+            <button type="button" id="addSwirl" class="btn btn-sm">Add swirl</button>
+            <button type="button" id="clearSwirls" class="btn btn-sm">Clear</button>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="group">
+        <legend>Lines</legend>
+        <div id="lineSliders"></div>
+      </fieldset>
+
+      <fieldset class="group">
+        <legend>Look</legend>
+        <div class="field">
+          <span class="label" id="paletteLabel">Palette</span>
+          <div class="palettes" id="palettes" role="group" aria-labelledby="paletteLabel"></div>
+        </div>
+        <div class="field">
+          <span class="label">Colours</span>
+          <div class="swatches" id="swatches"></div>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="colorMode">Colour by</label>
+            <select id="colorMode" class="select">
+              <option value="random">Random</option>
+              <option value="angle">Direction</option>
+              <option value="band">Bands</option>
+            </select>
+          </div>
+          <div class="field">
+            <span class="label" id="styleLabel">Style</span>
+            <div class="segmented" id="style" role="group" aria-labelledby="styleLabel">
+              <button type="button" data-style="lines">Lines</button>
+              <button type="button" data-style="dashes">Dashes</button>
+              <button type="button" data-style="dots">Dots</button>
+            </div>
+          </div>
+        </div>
+        <div id="lookSliders"></div>
+      </fieldset>
+    </aside>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

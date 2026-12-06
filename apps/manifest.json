@@ -169,5 +169,14 @@
     "category": "problem-solving",
     "path": "apps/2026-12-05/",
     "has_screenshot": true
+  },
+  {
+    "day": 20,
+    "date": "2026-12-06",
+    "title": "Driftquill",
+    "tagline": "Comb a noise field into evenly spaced flow lines, then export plotter-ready SVG.",
+    "category": "design",
+    "path": "apps/2026-12-06/",
+    "has_screenshot": true
   }
 ]
