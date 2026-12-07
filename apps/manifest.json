@@ -178,5 +178,14 @@
     "category": "design",
     "path": "apps/2026-12-06/",
     "has_screenshot": true
+  },
+  {
+    "day": 21,
+    "date": "2026-12-07",
+    "title": "Hourseam",
+    "tagline": "A world clock for distributed teams that finds the fairest meeting time and rotates the pain.",
+    "category": "utility",
+    "path": "apps/2026-12-07/",
+    "has_screenshot": true
   }
 ]

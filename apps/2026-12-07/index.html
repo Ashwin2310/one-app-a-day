@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hourseam: fair meeting times across time zones</title>
+  <meta name="description" content="A world clock for distributed teams: see everyone's day on one timeline, find the fairest meeting slot, rotate unsociable hours and catch daylight-saving shifts.">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="logo" aria-hidden="true"><span></span></span>
+      <div>
+        <h1>Hourseam</h1>
+        <p class="tag">Fair meeting times for teams across time zones</p>
+      </div>
+    </div>
+    <form class="controls" id="controls" aria-label="Meeting settings">
+      <label class="field">
+        <span>Date</span>
+        <input type="date" id="date" required>
+      </label>
+      <label class="field">
+        <span>Duration</span>
+        <select id="duration">
+          <option value="30">30 min</option>
+          <option value="45">45 min</option>
+          <option value="60">60 min</option>
+          <option value="90">90 min</option>
+        </select>
+      </label>
+      <label class="field">
+        <span>View in</span>
+        <select id="viewTz"></select>
+      </label>
+      <button type="button" class="btn primary" id="copyInvite">Copy invite</button>
+    </form>
+  </header>
+
+  <main class="layout">
+    <section class="card timeline-card" aria-labelledby="tl-title">
+      <div class="card-head">
+        <h2 id="tl-title">Team timeline</h2>
+        <p class="sub" id="tl-sub"></p>
+      </div>
+      <div class="timeline" id="timeline">
+        <div class="axis" id="axis" aria-hidden="true"></div>
+        <div class="rows" id="rows" role="slider" tabindex="0" aria-label="Meeting start time"
+             aria-valuemin="0" aria-valuemax="47" aria-valuenow="0"></div>
+        <div class="empty" id="emptyTeam" hidden>
+          <p>No one on the team yet. Add people in the Team panel, or start from the sample.</p>
+          <button type="button" class="btn" id="emptySample">Load sample team</button>
+        </div>
+      </div>
+      <label class="slider-field">
+        <span>Start time <strong id="startLabel">--:--</strong></span>
+        <input type="range" id="startRange" min="0" max="47" step="1" value="0">
+      </label>
+      <div class="selected" aria-live="polite">
+        <h3>Selected meeting <span id="selSummary"></span></h3>
+        <ul class="sel-list" id="selList"></ul>
+      </div>
+      <ul class="legend" aria-label="Colour legend">
+        <li><i class="c-work"></i>Working hours</li>
+        <li><i class="c-stretch"></i>Stretch (an hour either side)</li>
+        <li><i class="c-personal"></i>Personal time</li>
+        <li><i class="c-sleep"></i>Asleep (22:00 to 07:00)</li>
+        <li><i class="c-weekend"></i>Weekend</li>
+      </ul>
+    </section>
+
+    <aside class="side">
+      <section class="card" aria-labelledby="best-title">
+        <div class="card-head">
+          <h2 id="best-title">Fairest slots</h2>
+          <p class="sub">Lower cost is better. Cost = team total + 1.5 &times; the worst-off person.</p>
+        </div>
+        <ol class="slots" id="slots"></ol>
+      </section>
+
+      <section class="card" aria-labelledby="rot-title">
+        <div class="card-head">
+          <h2 id="rot-title">Fair rotation</h2>
+          <p class="sub" id="rotSub">Same weekday for 8 weeks, sharing the hard hours.</p>
+        </div>
+        <div class="rot-wrap">
+          <table class="rot" id="rotTable">
+            <caption class="sr-only">Eight-week rotation plan</caption>
+            <thead><tr><th scope="col">Week</th><th scope="col">Date</th><th scope="col">Start</th><th scope="col">Hardest for</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="bars" id="rotBars"></div>
+        <p class="verdict" id="rotVerdict"></p>
+      </section>
+
+      <section class="card" aria-labelledby="dst-title">
+        <div class="card-head">
+          <h2 id="dst-title">Daylight-saving watch</h2>
+          <p class="sub">Next 20 weeks, at the selected start time.</p>
+        </div>
+        <ul class="dst" id="dstList"></ul>
+      </section>
+
+      <section class="card" aria-labelledby="team-title">
+        <div class="card-head split">
+          <h2 id="team-title">Team</h2>
+          <button type="button" class="btn ghost small" id="resetSample">Reset to sample</button>
+        </div>
+        <ul class="team" id="teamList"></ul>
+        <form class="add" id="addForm" novalidate>
+          <label class="field wide">
+            <span>Name</span>
+            <input id="addName" maxlength="24" autocomplete="off" placeholder="e.g. Priya" required>
+          </label>
+          <label class="field wide">
+            <span>Time zone</span>
+            <input id="addTz" list="tzList" autocomplete="off" placeholder="e.g. Europe/Berlin" required>
+            <datalist id="tzList"></datalist>
+          </label>
+          <label class="field">
+            <span>Work from</span>
+            <input type="time" id="addStart" value="09:00" step="1800" required>
+          </label>
+          <label class="field">
+            <span>Work until</span>
+            <input type="time" id="addEnd" value="17:30" step="1800" required>
+          </label>
+          <label class="check">
+            <input type="checkbox" id="addWeekends">
+            <span>Works weekends</span>
+          </label>
+          <button type="submit" class="btn primary">Add person</button>
+          <p class="form-error" id="addError" role="alert"></p>
+        </form>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="foot">
+    <p>Hourseam runs entirely in your browser. Your team is saved only on this device.</p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
