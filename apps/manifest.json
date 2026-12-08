@@ -187,5 +187,14 @@
     "category": "utility",
     "path": "apps/2026-12-07/",
     "has_screenshot": true
+  },
+  {
+    "day": 22,
+    "date": "2026-12-08",
+    "title": "Ledgerwick",
+    "tagline": "Label five bank transactions and a from-scratch classifier sorts the rest, showing why.",
+    "category": "problem-solving",
+    "path": "apps/2026-12-08/",
+    "has_screenshot": true
   }
 ]

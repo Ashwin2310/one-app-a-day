@@ -2,10 +2,11 @@
 
 A new single-page web app every day: algorithms and in-browser AI, creative design tools, and everyday utilities with extra features. Each one comes with a write-up explaining the problem and how the app solves it.
 
-**[Browse the live gallery](https://ashwin2310.github.io/one-app-a-day/)** · 21 apps so far
+**[Browse the live gallery](https://ashwin2310.github.io/one-app-a-day/)** · 22 apps so far
 
 | Day | Date | App | Category | Links |
 |---:|---|---|---|---|
+| 22 | 2026-12-08 | **Ledgerwick**<br><sub>Label five bank transactions and a from-scratch classifier sorts the rest, showing why.</sub> | 🧠 Problem solving / AI | [Demo](https://ashwin2310.github.io/one-app-a-day/apps/2026-12-08/) · [Write-up](apps/2026-12-08/README.md) |
 | 21 | 2026-12-07 | **Hourseam**<br><sub>A world clock for distributed teams that finds the fairest meeting time and rotates the pain.</sub> | 🛠️ Utility | [Demo](https://ashwin2310.github.io/one-app-a-day/apps/2026-12-07/) · [Write-up](apps/2026-12-07/README.md) |
 | 20 | 2026-12-06 | **Driftquill**<br><sub>Comb a noise field into evenly spaced flow lines, then export plotter-ready SVG.</sub> | 🎨 Design | [Demo](https://ashwin2310.github.io/one-app-a-day/apps/2026-12-06/) · [Write-up](apps/2026-12-06/README.md) |
 | 19 | 2026-12-05 | **Clearsit**<br><sub>Paste who takes what; graph colouring builds a clash-free exam timetable in seconds.</sub> | 🧠 Problem solving / AI | [Demo](https://ashwin2310.github.io/one-app-a-day/apps/2026-12-05/) · [Write-up](apps/2026-12-05/README.md) |

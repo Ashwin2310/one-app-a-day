@@ -1,0 +1,37 @@
+{
+  "title": "Ledgerwick",
+  "tagline": "Label five bank transactions and a from-scratch classifier sorts the rest, showing why.",
+  "problem": "Bank exports are full of cryptic lines like \"SQ *BLUE FERN 0423\" or \"AMZN MKTP US*2K4L1\", and turning a month of them into categories is tedious hand work. Banking apps auto-categorise with fixed rules you cannot teach or inspect, and spreadsheet rules break the moment a merchant writes its name differently.",
+  "audience": "Anyone who reviews their spending from a CSV export: freelancers doing taxes, couples splitting a budget, people moving off a banking app.",
+  "solution": "Ledgerwick learns your own categories from the few rows you label, using a naive Bayes text classifier written in plain JavaScript that runs entirely in the browser. Every prediction shows a confidence bar and the exact words that drove it, and the app asks you about the rows it is least sure of, so each label you give teaches it the most.",
+  "how_it_works": [
+    "Each description is cleaned (digits, store numbers, card noise removed) and turned into word tokens plus character trigrams, so \"STARBUCKS #1182\" and \"STARBUCK COFFEE\" share most features; the amount's sign and size add two more tokens.",
+    "A multinomial naive Bayes model counts how often each token appears in each category you have labelled, with Laplace smoothing; tokens no labelled row has ever contained are ignored, so a brand-new merchant never drifts towards the smallest category.",
+    "For every unlabelled row it sums log-probabilities per category, tempers them so thin evidence never looks certain, and converts them to probabilities with a softmax.",
+    "Density-weighted uncertainty sampling fills the Ask me queue: rows where the top two categories are close come first, boosted when many other rows share their words, so one answer can fix several rows.",
+    "Leave-one-out testing on your own labels gives an honest accuracy figure that updates after every click."
+  ],
+  "features": [
+    "Instant predictions with confidence bars for every unlabelled transaction",
+    "Why panel listing the tokens that pushed a row towards its category, with their weight",
+    "Ask me queue of the three most uncertain rows, labelled in one click",
+    "Accept all confident predictions above a threshold you choose",
+    "Spending by category chart that updates as the model learns",
+    "Paste or upload your own CSV, export the categorised CSV, all saved locally"
+  ],
+  "tech_highlights": [
+    "Multinomial naive Bayes with Laplace smoothing and log-space scoring, no libraries",
+    "Hybrid features: word tokens, character trigrams and amount buckets for fuzzy merchant matching",
+    "Active learning by density-weighted, margin-based uncertainty sampling",
+    "Leave-one-out cross-validation computed incrementally from the count tables",
+    "Tolerant CSV parser that finds the date, description and amount columns by header or by content"
+  ],
+  "try_it": [
+    "Look at the sample month: 18 rows are labelled by hand, the other 54 are already predicted.",
+    "Click any predicted row and read the Why panel to see which words decided it.",
+    "Answer the three rows in the Ask me queue and watch the accuracy and the chart change.",
+    "Drag the threshold slider and press Accept confident to file everything the model is sure about.",
+    "Paste a CSV from your own bank, or export the categorised list."
+  ],
+  "linkedin_hook": "I labelled 18 bank transactions and a few hundred lines of JavaScript filed the other 54, then told me exactly why."
+}

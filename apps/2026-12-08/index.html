@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ledgerwick: teach a classifier your bank categories</title>
+  <meta name="description" content="Label a few bank transactions and a from-scratch naive Bayes classifier sorts the rest in your browser, with confidence bars, the words behind every decision and an Ask me queue.">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#ledger">Skip to transactions</a>
+  <header class="top">
+    <div class="brand">
+      <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <div>
+        <h1>Ledgerwick</h1>
+        <p class="tag">Teach it a few transactions. It sorts the rest, and says why.</p>
+      </div>
+    </div>
+    <div class="actions">
+      <button type="button" class="btn" id="importBtn">Import CSV</button>
+      <button type="button" class="btn" id="exportBtn">Export CSV</button>
+      <button type="button" class="btn ghost" id="resetBtn">Reset sample</button>
+    </div>
+  </header>
+
+  <section class="stats" aria-label="Model summary">
+    <div class="stat"><span class="k">Labelled by you</span><span class="v" id="statLabelled">0</span><span class="s" id="statLabelledSub">of 0 rows</span></div>
+    <div class="stat"><span class="k">Accuracy</span><span class="v" id="statAcc">–</span><span class="s">leave-one-out on your labels</span></div>
+    <div class="stat"><span class="k">Confident</span><span class="v" id="statConf">0</span><span class="s" id="statConfSub">predictions above 80%</span></div>
+    <div class="stat"><span class="k">Money out</span><span class="v" id="statSpent">0</span><span class="s" id="statSpentSub">in 0 categories</span></div>
+  </section>
+
+  <main class="layout">
+    <div class="col-main">
+      <section class="card ask" aria-labelledby="askTitle">
+        <div class="card-head">
+          <h2 id="askTitle">Ask me</h2>
+          <p class="hint">The rows the model is least sure about. Each answer teaches it the most.</p>
+        </div>
+        <ol class="ask-list" id="askList"></ol>
+      </section>
+
+      <section class="card ledger" id="ledger" aria-labelledby="ledgerTitle">
+        <div class="card-head ledger-head">
+          <h2 id="ledgerTitle">Transactions</h2>
+          <div class="tools">
+            <div class="tabs" role="group" aria-label="Filter rows">
+              <button type="button" class="tab" data-filter="all" aria-pressed="true">All</button>
+              <button type="button" class="tab" data-filter="predicted" aria-pressed="false">Predicted</button>
+              <button type="button" class="tab" data-filter="labelled" aria-pressed="false">Labelled</button>
+              <button type="button" class="tab" data-filter="unsure" aria-pressed="false">Unsure</button>
+            </div>
+            <label class="search">
+              <span class="sr">Search descriptions</span>
+              <input type="search" id="search" placeholder="Search, e.g. amzn" autocomplete="off">
+            </label>
+          </div>
+        </div>
+        <div class="row row-head" aria-hidden="true">
+          <span>Date</span><span>Description</span><span class="num">Amount</span><span>Category</span><span>Confidence</span>
+        </div>
+        <ul class="rows" id="rows" aria-label="Transactions"></ul>
+        <p class="note" id="rowsNote" role="status"></p>
+        <div class="accept">
+          <label for="threshold">Accept predictions at or above <strong id="thresholdOut">80%</strong></label>
+          <input type="range" id="threshold" min="50" max="99" value="80">
+          <button type="button" class="btn primary" id="acceptBtn">Accept 0 confident</button>
+        </div>
+      </section>
+    </div>
+
+    <aside class="col-side">
+      <section class="card why" aria-labelledby="whyTitle" aria-live="polite">
+        <div class="card-head">
+          <h2 id="whyTitle">Why this category</h2>
+        </div>
+        <div id="whyBody"></div>
+      </section>
+
+      <section class="card chart" aria-labelledby="chartTitle">
+        <div class="card-head">
+          <h2 id="chartTitle">Money out by category</h2>
+          <p class="hint"><span class="key solid"></span> labelled <span class="key hatch"></span> predicted</p>
+        </div>
+        <ul class="bars" id="bars"></ul>
+      </section>
+
+      <section class="card how" aria-labelledby="howTitle">
+        <h2 id="howTitle">How it decides</h2>
+        <p>Every description becomes words and three-letter fragments, so <code>STARBUCKS #1182</code> and
+          <code>STARBUCK COFFEE</code> look alike. A naive Bayes model counts which fragments appear in each
+          category you labelled, then scores new rows by adding up the evidence. Nothing leaves this page.</p>
+      </section>
+    </aside>
+  </main>
+
+  <dialog class="dialog" id="importDialog" aria-labelledby="importTitle">
+    <form method="dialog" id="importForm">
+      <h2 id="importTitle">Import transactions</h2>
+      <p class="hint">Paste a CSV from your bank or choose a file. Ledgerwick looks for date, description and amount
+        columns (or separate debit and credit columns). Up to 5,000 rows, read only in this browser.</p>
+      <label class="field">
+        <span>CSV file</span>
+        <input type="file" id="importFile" accept=".csv,text/csv,text/plain">
+      </label>
+      <label class="field">
+        <span>Or paste CSV text</span>
+        <textarea id="importText" rows="8" spellcheck="false" placeholder="Date,Description,Amount&#10;2026-11-03,TESCO STORES 2231,-42.10"></textarea>
+      </label>
+      <label class="check">
+        <input type="checkbox" id="importKeep" checked>
+        <span>Keep my current rows and labels (new rows are added to them)</span>
+      </label>
+      <p class="msg" id="importMsg" role="alert"></p>
+      <div class="dialog-actions">
+        <button type="button" class="btn ghost" id="importCancel">Cancel</button>
+        <button type="submit" class="btn primary" id="importGo">Import</button>
+      </div>
+    </form>
+  </dialog>
+
+  <footer class="foot">
+    <p>Ledgerwick runs entirely in your browser. Your transactions are stored only in this browser's local storage.</p>
+  </footer>
+</body>
+</html>
