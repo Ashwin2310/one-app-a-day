@@ -196,5 +196,14 @@
     "category": "problem-solving",
     "path": "apps/2026-12-08/",
     "has_screenshot": true
+  },
+  {
+    "day": 23,
+    "date": "2026-12-09",
+    "title": "Snapcoil",
+    "tagline": "Tune a real spring or bounce, then copy it as a CSS linear() easing in a few points.",
+    "category": "design",
+    "path": "apps/2026-12-09/",
+    "has_screenshot": true
   }
 ]

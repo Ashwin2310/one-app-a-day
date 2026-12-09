@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Snapcoil: springs and bounces as CSS linear() easings</title>
+  <meta name="description" content="Tune a physically accurate spring or bounce, see it on live UI previews, and copy it as a compact CSS linear() easing with the exact duration it needs to settle.">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#controls">Skip to controls</a>
+  <header class="top">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 40 40" aria-hidden="true">
+        <path d="M6 30 C10 30 10 10 14 10 S18 30 22 30 S26 14 29 14 S32 26 34 22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
+      </svg>
+      <div>
+        <h1>Snapcoil</h1>
+        <p class="tag">Real springs and bounces, written as the shortest CSS <code>linear()</code> that fits.</p>
+      </div>
+    </div>
+    <div class="actions">
+      <button type="button" class="btn" id="shareBtn">Copy share link</button>
+      <button type="button" class="btn ghost" id="resetBtn">Reset</button>
+    </div>
+  </header>
+
+  <section class="bar" aria-label="Mode and presets">
+    <div class="seg" role="radiogroup" aria-label="Motion type">
+      <button type="button" role="radio" class="seg-btn" data-mode="spring" aria-checked="true">Spring</button>
+      <button type="button" role="radio" class="seg-btn" data-mode="bounce" aria-checked="false">Bounce</button>
+    </div>
+    <div class="presets" id="presets" aria-label="Presets"></div>
+  </section>
+
+  <main class="layout">
+    <div class="col">
+    <section class="card graph-card" aria-labelledby="curveTitle">
+      <div class="card-head">
+        <h2 id="curveTitle">Curve</h2>
+        <div class="readouts" aria-live="polite">
+          <span><b id="rDuration">0</b> ms</span>
+          <span><span id="lRatio">ζ</span> <b id="rRatio">0</b></span>
+          <span><span id="lOver">overshoot</span> <b id="rOvershoot">0%</b></span>
+          <span class="warn" id="rWarn" hidden>capped at 5 s, add damping</span>
+        </div>
+      </div>
+      <div class="graph-wrap">
+        <svg id="graph" viewBox="0 0 600 340" role="img" aria-label="Easing curve: progress over time"></svg>
+      </div>
+      <div class="legend">
+        <span><i class="sw sw-curve"></i>True motion</span>
+        <span><i class="sw sw-pt"></i>Kept points</span>
+        <span><i class="sw sw-over"></i>Overshoot</span>
+      </div>
+    </section>
+
+    <section class="card controls-card" id="controls" aria-labelledby="ctrlTitle" tabindex="-1">
+      <div class="card-head"><h2 id="ctrlTitle">Physics</h2></div>
+      <div class="sliders" id="springSliders">
+        <div class="field"><label for="mass">Mass</label><output id="massOut" for="mass"></output>
+          <input type="range" id="mass" min="0.2" max="5" step="0.1"></div>
+        <div class="field"><label for="stiffness">Stiffness</label><output id="stiffnessOut" for="stiffness"></output>
+          <input type="range" id="stiffness" min="20" max="1000" step="5"></div>
+        <div class="field"><label for="damping">Damping</label><output id="dampingOut" for="damping"></output>
+          <input type="range" id="damping" min="1" max="80" step="0.5"></div>
+        <div class="field"><label for="velocity">Initial velocity</label><output id="velocityOut" for="velocity"></output>
+          <input type="range" id="velocity" min="-10" max="30" step="0.5"></div>
+      </div>
+      <div class="sliders" id="bounceSliders" hidden>
+        <div class="field"><label for="bounciness">Bounciness</label><output id="bouncinessOut" for="bounciness"></output>
+          <input type="range" id="bounciness" min="0.1" max="0.75" step="0.01"></div>
+        <div class="field"><label for="gravity">Gravity</label><output id="gravityOut" for="gravity"></output>
+          <input type="range" id="gravity" min="6" max="40" step="0.5"></div>
+      </div>
+      <div class="field precision">
+        <label for="precision">Precision</label><output id="precisionOut" for="precision"></output>
+        <input type="range" id="precision" min="0" max="100" step="1">
+        <div class="scale" aria-hidden="true"><span>Loose, fewer points</span><span>Exact</span></div>
+      </div>
+      <div class="stats">
+        <div><span class="k">Points kept</span><b id="rPoints">0</b></div>
+        <div><span class="k">Max error</span><b id="rError">0</b></div>
+        <div><span class="k">String length</span><b id="rChars">0</b></div>
+      </div>
+    </section>
+    </div>
+    <div class="col">
+    <section class="card previews-card" aria-labelledby="previewTitle">
+      <div class="card-head">
+        <h2 id="previewTitle">Live previews</h2>
+        <button type="button" class="btn small" id="replayBtn">Replay</button>
+      </div>
+      <div class="previews">
+        <button type="button" class="pv" data-pv="toggle" aria-label="Replay toggle preview">
+          <span class="pv-stage"><span class="toggle"><span class="knob" data-anim="toggle"></span></span></span>
+          <span class="pv-label">Toggle</span>
+        </button>
+        <button type="button" class="pv" data-pv="pop" aria-label="Replay card pop preview">
+          <span class="pv-stage"><span class="pop" data-anim="pop"><span></span><span></span><span></span></span></span>
+          <span class="pv-label">Card pop</span>
+        </button>
+        <button type="button" class="pv" data-pv="sheet" aria-label="Replay sheet drop preview">
+          <span class="pv-stage stage-sheet"><span class="sheet" data-anim="sheet"><span class="grab"></span><span class="ln"></span><span class="ln short"></span></span></span>
+          <span class="pv-label">Sheet drop</span>
+        </button>
+        <button type="button" class="pv" data-pv="tabs" aria-label="Replay tab slider preview">
+          <span class="pv-stage"><span class="tabs"><span class="ink" data-anim="tabs"></span><span class="tl">Day</span><span class="tl">Week</span><span class="tl">Month</span></span></span>
+          <span class="pv-label">Tab slider</span>
+        </button>
+      </div>
+      <p class="note" id="supportNote" hidden>Your browser lacks CSS linear(); previews are sampled in JavaScript instead.</p>
+    </section>
+
+
+    <section class="card export-card" aria-labelledby="exportTitle">
+      <div class="card-head">
+        <h2 id="exportTitle">Export</h2>
+        <button type="button" class="btn accent" id="copyBtn">Copy CSS</button>
+      </div>
+      <div class="tabs-row" role="tablist" aria-label="Export format">
+        <button type="button" role="tab" id="tab-var" aria-controls="codePanel" aria-selected="true" data-tab="var">CSS variable</button>
+        <button type="button" role="tab" id="tab-rule" aria-controls="codePanel" aria-selected="false" tabindex="-1" data-tab="rule">Transition rule</button>
+        <button type="button" role="tab" id="tab-js" aria-controls="codePanel" aria-selected="false" tabindex="-1" data-tab="js">Web Animations</button>
+      </div>
+      <div id="codePanel" role="tabpanel" aria-labelledby="tab-var">
+        <pre class="code" tabindex="0"><code id="code"></code></pre>
+      </div>
+
+      <div class="lib-head">
+        <h3>Library</h3>
+        <form class="save" id="saveForm">
+          <label for="saveName" class="sr">Name for this curve</label>
+          <input type="text" id="saveName" maxlength="24" placeholder="Name this curve" autocomplete="off">
+          <button type="submit" class="btn small">Save</button>
+        </form>
+      </div>
+      <ul class="library" id="library" aria-label="Saved curves"></ul>
+      <p class="empty" id="libEmpty">Saved curves live in this browser. Save one to see it here.</p>
+    </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <p>Physics solved in closed form, simplified with Ramer-Douglas-Peucker. Nothing leaves your browser.</p>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
