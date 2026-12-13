@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brimplate: the macro tracker that plans your next meal</title>
+  <meta name="description" content="Track calories, protein, carbs and fat, then let Brimplate solve the gap: ready-to-log meal plans built only from the foods in your kitchen.">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="logo" aria-hidden="true"></span>
+      <div>
+        <h1>Brimplate</h1>
+        <p class="date" id="today-label">Today</p>
+      </div>
+    </div>
+    <nav class="top-actions" aria-label="App actions">
+      <button type="button" class="btn ghost" id="open-targets">Targets</button>
+      <button type="button" class="btn ghost" id="export-btn">Export</button>
+      <button type="button" class="btn ghost" id="reset-btn">Reset demo</button>
+    </nav>
+  </header>
+
+  <p class="notice" id="notice" hidden></p>
+
+  <main class="layout">
+    <div class="col col-a">
+    <section class="card rings-card" aria-labelledby="rings-title">
+      <div class="card-head">
+        <h2 id="rings-title">Today so far</h2>
+        <p class="headline" id="headline" aria-live="polite"></p>
+      </div>
+      <div class="rings" id="rings"></div>
+    </section>
+    <section class="card add-card" aria-labelledby="add-title">
+      <h2 id="add-title">Add food</h2>
+      <form class="add-form" id="add-form" novalidate>
+        <div class="field search-field">
+          <label for="search">Food</label>
+          <input id="search" type="text" autocomplete="off" placeholder="Search 40+ foods, e.g. oats"
+            role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="results">
+          <ul class="results" id="results" role="listbox" aria-label="Matching foods" hidden></ul>
+        </div>
+        <div class="field grams-field">
+          <label for="grams">Grams</label>
+          <input id="grams" type="number" inputmode="decimal" min="1" max="2000" step="1" value="100">
+          <span class="unit-hint" id="unit-hint"></span>
+        </div>
+        <div class="field meal-field">
+          <label for="meal">Meal</label>
+          <select id="meal"></select>
+        </div>
+        <button type="submit" class="btn primary add-btn" id="add-btn">Log</button>
+      </form>
+      <p class="preview" id="add-preview" aria-live="polite"></p>
+    </section>
+    <section class="card log-card" aria-labelledby="log-title">
+      <h2 id="log-title">Today's log</h2>
+      <div id="log"></div>
+    </section>
+    </div>
+    <div class="col col-b">
+    <section class="card plans-card" aria-labelledby="plans-title">
+      <div class="card-head">
+        <h2 id="plans-title">Fill the gap</h2>
+        <p class="sub" id="gap-label"></p>
+      </div>
+      <div class="plans" id="plans" aria-live="polite"></div>
+      <p class="fine" id="solve-meta"></p>
+    </section>
+    <section class="card kitchen-card" aria-labelledby="kitchen-title">
+      <div class="card-head">
+        <h2 id="kitchen-title">In my kitchen</h2>
+        <p class="sub" id="pantry-count"></p>
+      </div>
+      <p class="fine">Plans only use foods you tick here.</p>
+      <div class="chip-tools">
+        <button type="button" class="btn small" id="pantry-all">Tick all</button>
+        <button type="button" class="btn small" id="pantry-none">Clear</button>
+        <button type="button" class="btn small accent" id="open-custom">+ Custom food</button>
+      </div>
+      <div class="chips" id="chips" role="group" aria-label="Foods in my kitchen"></div>
+    </section>
+    <section class="card week-card" aria-labelledby="week-title">
+      <div class="card-head">
+        <h2 id="week-title">This week</h2>
+        <p class="sub" id="week-avg"></p>
+      </div>
+      <div class="week" id="week"></div>
+    </section>
+    </div>
+  </main>
+
+  <footer class="foot">Nutrition values are typical per-100 g averages. Brimplate stores everything in this browser only.</footer>
+
+  <div class="toast" id="toast" role="status" hidden>
+    <span id="toast-text"></span>
+    <button type="button" class="btn small" id="toast-undo">Undo</button>
+  </div>
+
+  <dialog id="targets-dialog" aria-labelledby="targets-title">
+    <form method="dialog" id="targets-form" class="dialog-form" novalidate>
+      <h2 id="targets-title">Daily targets</h2>
+      <div class="grid2">
+        <label>Body weight (kg)<input type="number" id="t-weight" min="30" max="250" step="0.5" required></label>
+        <label>Protein per kg<input type="number" id="t-pkg" min="0.6" max="3.5" step="0.1" required></label>
+        <label>Protein (g)<input type="number" id="t-p" readonly tabindex="-1" aria-describedby="t-p-note"></label>
+        <label>Carbs (g)<input type="number" id="t-c" min="0" max="900" step="1" required></label>
+        <label>Fat (g)<input type="number" id="t-f" min="10" max="300" step="1" required></label>
+        <label>Calories (kcal)<input type="number" id="t-kcal" min="900" max="6000" step="10" required></label>
+      </div>
+      <p class="fine" id="t-p-note">Protein = weight × protein per kg.</p>
+      <p class="check-line" id="t-check" aria-live="polite"></p>
+      <p class="error" id="t-error" aria-live="assertive"></p>
+      <div class="dialog-actions">
+        <button type="button" class="btn small" id="t-use-sum">Use macro sum</button>
+        <span class="spacer"></span>
+        <button type="button" class="btn ghost" value="cancel" id="t-cancel">Cancel</button>
+        <button type="submit" class="btn primary" id="t-save">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="custom-dialog" aria-labelledby="custom-title">
+    <form method="dialog" id="custom-form" class="dialog-form" novalidate>
+      <h2 id="custom-title">Custom food</h2>
+      <p class="fine">Values per 100 g, from the label.</p>
+      <label>Name<input type="text" id="c-name" maxlength="40" required></label>
+      <div class="grid2">
+        <label>Calories (kcal)<input type="number" id="c-kcal" min="0" max="900" step="1" required></label>
+        <label>Protein (g)<input type="number" id="c-p" min="0" max="100" step="0.1" required></label>
+        <label>Carbs (g)<input type="number" id="c-c" min="0" max="100" step="0.1" required></label>
+        <label>Fat (g)<input type="number" id="c-f" min="0" max="100" step="0.1" required></label>
+        <label>Unit name (optional)<input type="text" id="c-unit" maxlength="16" placeholder="bar"></label>
+        <label>Grams per unit<input type="number" id="c-unit-g" min="1" max="1000" step="1" placeholder="45"></label>
+      </div>
+      <label class="check"><input type="checkbox" id="c-pantry" checked> It's in my kitchen</label>
+      <p class="error" id="c-error" aria-live="assertive"></p>
+      <div class="dialog-actions">
+        <span class="spacer"></span>
+        <button type="button" class="btn ghost" id="c-cancel">Cancel</button>
+        <button type="submit" class="btn primary">Add food</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

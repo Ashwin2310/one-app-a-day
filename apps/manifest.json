@@ -205,5 +205,14 @@
     "category": "design",
     "path": "apps/2026-12-09/",
     "has_screenshot": true
+  },
+  {
+    "day": 24,
+    "date": "2026-12-13",
+    "title": "Brimplate",
+    "tagline": "A macro tracker that plans your next meal from what's in your kitchen to hit today's goals.",
+    "category": "utility",
+    "path": "apps/2026-12-13/",
+    "has_screenshot": true
   }
 ]
