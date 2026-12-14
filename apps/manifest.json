@@ -214,5 +214,14 @@
     "category": "utility",
     "path": "apps/2026-12-13/",
     "has_screenshot": true
+  },
+  {
+    "day": 25,
+    "date": "2026-12-14",
+    "title": "Wreathdraw",
+    "tagline": "A gift-swap draw that respects couples and last year, and proves every draw is fair.",
+    "category": "problem-solving",
+    "path": "apps/2026-12-14/",
+    "has_screenshot": true
   }
 ]

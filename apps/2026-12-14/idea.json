@@ -1,0 +1,39 @@
+{
+  "title": "Wreathdraw",
+  "tagline": "A gift-swap draw that respects couples and last year, and proves every draw is fair.",
+  "problem": "Every December someone organises a gift swap and pulls names from a hat, then redraws when Maya gets her own partner, Theo gets the same person as last year, or someone gets themselves. Redrawing quietly makes some pairings more likely than others, the organiser ends up seeing every pair, and when the rules are too tight nobody can tell why the draw keeps failing. Online name pickers want sign-ups and emails, and few explain whether the result is fair at all.",
+  "audience": "Families, friend groups and office teams running a gift exchange with households, couples or last year's pairs to avoid.",
+  "solution": "Wreathdraw turns the rules into a constraint graph and counts every valid draw exactly, then picks one so that each valid draw is exactly equally likely. If the rules make a draw impossible, it names the people causing the bottleneck. Each person gets a private reveal link, so the organiser never has to see who drew whom.",
+  "how_it_works": [
+    "People, households, blocked pairs and last year's draw become a giver-by-receiver table of allowed gifts.",
+    "A bitmask dynamic programme counts every complete valid draw for up to 20 people, and the same tables give the exact chance of every single pairing.",
+    "The draw walks giver by giver, picking each receiver in proportion to how many valid draws remain after that choice, so all valid draws are exactly equally likely, using the browser's crypto random numbers.",
+    "In 'one big loop' mode it counts Hamiltonian cycles with a path DP and samples them the same way, so gifts pass around the whole group in a single chain.",
+    "If no draw exists, a maximum matching plus König's theorem finds the exact group of people who share too few possible receivers, and highlights them.",
+    "Larger groups fall back to randomised backtracking that tries the most constrained person first."
+  ],
+  "features": [
+    "Wreath view: everyone on a ring, households in matching colours, blocked pairs as dashed lines, the draw as animated arrows",
+    "Click two people on the wreath (or use the pair picker) to stop them drawing each other",
+    "Exact count of valid draws and a fairness heatmap showing each person's chance of getting each recipient",
+    "Avoid last year's pairs, and save this year's draw for next December",
+    "Two modes: any pairing, or one big loop for an in-person reveal chain",
+    "Plain-language diagnosis when the rules make a draw impossible",
+    "Private reveal links per person, plus a 'keep pairs hidden from me' setting for the organiser"
+  ],
+  "tech_highlights": [
+    "Uniform sampling over all valid draws via completion counts from a bitmask DP (n·2ⁿ work, about 20 million steps at 20 people)",
+    "Exact pairing probabilities from forward and backward DP tables, with no simulation",
+    "Hall's-theorem diagnosis from the alternating-path tree of a failed Kuhn matching",
+    "Reveal links encode the pair in the URL fragment with a random scramble key, so nothing is ever sent to a server",
+    "No libraries or network: plain HTML, CSS and JavaScript, with state kept in localStorage"
+  ],
+  "try_it": [
+    "Press 'Draw names' and watch the arrows go around the wreath: no one draws their own household or last year's person",
+    "Click Sam, then Lin, to block that pair, and watch the count of valid draws and the heatmap update",
+    "Switch to 'One big loop' and draw again to get a single gift chain",
+    "Set the household of Ada, Femi and Priya to Chen to see the impossibility diagnosis",
+    "Tick 'Keep pairs hidden from me', draw, then copy a reveal link and open it in a new tab"
+  ],
+  "linkedin_hook": "Pulling names from a hat and redrawing on a clash is not fair, so I built a gift-swap draw that proves it is."
+}

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wreathdraw: a fair gift-swap draw that respects couples and last year</title>
+  <meta name="description" content="Run a Secret Santa style gift swap where nobody draws their own household or last year's person, every valid draw is exactly equally likely, and each person gets a private reveal link.">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="logo" aria-hidden="true"></span>
+      <div>
+        <h1>Wreathdraw</h1>
+        <p class="sub">Fair gift-swap draws, with the maths on show</p>
+      </div>
+    </div>
+    <button type="button" class="btn ghost" id="reset-btn">Reset demo</button>
+  </header>
+
+  <main class="layout" id="app">
+    <section class="card wreath-card" aria-labelledby="wreath-title">
+      <div class="card-head">
+        <h2 id="wreath-title">The wreath</h2>
+        <p class="hint">Click two people to stop them drawing each other.</p>
+      </div>
+      <div class="wreath-wrap">
+        <svg id="wreath" viewBox="0 0 600 600" role="group" aria-label="Group arranged in a ring"></svg>
+        <div class="centre" aria-live="polite">
+          <p class="big-num" id="count-num">0</p>
+          <p class="count-label" id="count-label">valid draws</p>
+        </div>
+      </div>
+      <p class="status" id="status" role="status"></p>
+      <ul class="legend" aria-label="Legend">
+        <li><span class="sw sw-block"></span>Blocked pair</li>
+        <li><span class="sw sw-arrow"></span>Gives to</li>
+        <li><span class="sw sw-bad"></span>Bottleneck</li>
+      </ul>
+    </section>
+
+    <section class="card draw-card" aria-labelledby="draw-title">
+      <h2 id="draw-title">The draw</h2>
+      <div class="seg" role="radiogroup" aria-label="Draw mode">
+        <label><input type="radio" name="mode" value="any" checked><span>Any pairing</span></label>
+        <label><input type="radio" name="mode" value="loop"><span>One big loop</span></label>
+      </div>
+      <p class="mode-note" id="mode-note"></p>
+      <label class="check"><input type="checkbox" id="avoid-last"> Avoid last year's pairs <span class="muted" id="last-info"></span></label>
+      <label class="check"><input type="checkbox" id="hidden"> Keep pairs hidden from me</label>
+      <div class="fields">
+        <label>Event<input type="text" id="event" maxlength="40" autocomplete="off"></label>
+        <label>Budget<input type="text" id="budget" maxlength="20" autocomplete="off"></label>
+        <label>Swap day<input type="text" id="date" maxlength="24" autocomplete="off"></label>
+      </div>
+      <button type="button" class="btn primary big" id="draw-btn">Draw names</button>
+      <button type="button" class="btn ghost" id="save-last-btn">Save this draw as last year's</button>
+      <p class="fine" id="draw-note"></p>
+    </section>
+
+    <section class="card group-card" aria-labelledby="group-title">
+      <div class="card-head">
+        <h2 id="group-title">Group <span class="pill" id="group-count">0</span></h2>
+        <p class="hint">Same household never draw each other.</p>
+      </div>
+      <div class="rows-head" aria-hidden="true"><span>Name</span><span>Household</span></div>
+      <ul class="rows" id="rows"></ul>
+      <form class="add-row" id="add-form" novalidate>
+        <label class="sr" for="new-name">New person's name</label>
+        <input type="text" id="new-name" placeholder="Name" maxlength="30" autocomplete="off">
+        <label class="sr" for="new-house">New person's household</label>
+        <input type="text" id="new-house" placeholder="Household (optional)" maxlength="24" autocomplete="off">
+        <button type="submit" class="btn">Add</button>
+      </form>
+      <p class="field-error" id="add-error" role="alert"></p>
+
+      <h3>Blocked pairs</h3>
+      <ul class="pairs" id="pairs"></ul>
+      <div class="pair-picker">
+        <label class="sr" for="pick-a">First person</label>
+        <select id="pick-a"></select>
+        <label class="sr" for="pick-b">Second person</label>
+        <select id="pick-b"></select>
+        <button type="button" class="btn" id="block-btn">Block pair</button>
+      </div>
+    </section>
+
+    <section class="card heat-card" aria-labelledby="heat-title">
+      <div class="card-head">
+        <h2 id="heat-title">Fairness heatmap</h2>
+        <p class="hint" id="heat-hint">Chance that each giver (row) buys for each person (column).</p>
+      </div>
+      <div class="heat-scroll" id="heat"></div>
+      <p class="fine" id="heat-note"></p>
+    </section>
+
+    <section class="card links-card" aria-labelledby="links-title">
+      <div class="card-head">
+        <h2 id="links-title">Reveal links</h2>
+        <p class="hint">Send each person only their own link. Nothing goes to a server.</p>
+      </div>
+      <ul class="links" id="links"></ul>
+      <button type="button" class="btn ghost" id="copy-all">Copy all links as a list</button>
+      <p class="fine">Links are scrambled so the pair isn't readable at a glance. It is not encryption.</p>
+    </section>
+  </main>
+
+  <div class="reveal" id="reveal" hidden>
+    <div class="reveal-card" role="dialog" aria-modal="true" aria-labelledby="reveal-hi">
+      <span class="logo big" aria-hidden="true"></span>
+      <p class="reveal-event" id="reveal-event"></p>
+      <h2 id="reveal-hi"></h2>
+      <div class="gift" id="gift">
+        <button type="button" class="btn primary big" id="unwrap">Tap to unwrap</button>
+        <div class="gift-inner" id="gift-inner" hidden>
+          <p class="muted">You're buying for</p>
+          <p class="recipient" id="recipient"></p>
+          <p class="details" id="reveal-details"></p>
+          <button type="button" class="btn ghost" id="rewrap">Hide again</button>
+        </div>
+      </div>
+      <a class="start-own" href="./" id="start-own">Run your own draw</a>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
