@@ -223,5 +223,14 @@
     "category": "problem-solving",
     "path": "apps/2026-12-14/",
     "has_screenshot": true
+  },
+  {
+    "day": 26,
+    "date": "2026-12-15",
+    "title": "Quarrylight",
+    "tagline": "Design a stained glass window, watch it light a room, then print the cutting pattern.",
+    "category": "design",
+    "path": "apps/2026-12-15/",
+    "has_screenshot": true
   }
 ]

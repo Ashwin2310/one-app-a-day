@@ -2,10 +2,11 @@
 
 A new single-page web app every day: algorithms and in-browser AI, creative design tools, and everyday utilities with extra features. Each one comes with a write-up explaining the problem and how the app solves it.
 
-**[Browse the live gallery](https://ashwin2310.github.io/one-app-a-day/)** · 25 apps so far
+**[Browse the live gallery](https://ashwin2310.github.io/one-app-a-day/)** · 26 apps so far
 
 | Day | Date | App | Category | Links |
 |---:|---|---|---|---|
+| 26 | 2026-12-15 | **Quarrylight**<br><sub>Design a stained glass window, watch it light a room, then print the cutting pattern.</sub> | 🎨 Design | [Demo](https://ashwin2310.github.io/one-app-a-day/apps/2026-12-15/) · [Write-up](apps/2026-12-15/README.md) |
 | 25 | 2026-12-14 | **Wreathdraw**<br><sub>A gift-swap draw that respects couples and last year, and proves every draw is fair.</sub> | 🧠 Problem solving / AI | [Demo](https://ashwin2310.github.io/one-app-a-day/apps/2026-12-14/) · [Write-up](apps/2026-12-14/README.md) |
 | 24 | 2026-12-13 | **Brimplate**<br><sub>A macro tracker that plans your next meal from what's in your kitchen to hit today's goals.</sub> | 🛠️ Utility | [Demo](https://ashwin2310.github.io/one-app-a-day/apps/2026-12-13/) · [Write-up](apps/2026-12-13/README.md) |
 | 23 | 2026-12-09 | **Snapcoil**<br><sub>Tune a real spring or bounce, then copy it as a CSS linear() easing in a few points.</sub> | 🎨 Design | [Demo](https://ashwin2310.github.io/one-app-a-day/apps/2026-12-09/) · [Write-up](apps/2026-12-09/README.md) |

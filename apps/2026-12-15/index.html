@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quarrylight: stained glass studio</title>
+<meta name="description" content="Design a stained glass window, watch it light a room through the day, check every piece can be cut, and print a true-scale cutting pattern.">
+<meta name="theme-color" content="#14151a">
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<main class="app">
+  <section class="studio" aria-label="Window">
+    <div class="stage" id="stage">
+      <canvas id="scene" aria-hidden="true"></canvas>
+      <canvas id="overlay" tabindex="0" role="application"
+        aria-label="Stained glass window. Arrow keys move between pieces, Enter uses the current tool, Shift and arrows nudge a piece, Delete removes it, 1 to 8 choose a glass."
+        aria-describedby="readout"></canvas>
+      <div class="views" role="group" aria-label="View">
+        <button type="button" data-view="room" aria-pressed="true">Room</button>
+        <button type="button" data-view="pattern" aria-pressed="false">Cutting pattern</button>
+      </div>
+      <p class="readout" id="readout" aria-live="polite"></p>
+    </div>
+
+    <div class="bench">
+      <div class="bench-row">
+        <div class="seg" id="tools" role="group" aria-label="Tool">
+          <button type="button" data-tool="paint" aria-pressed="true">Paint</button>
+          <button type="button" data-tool="move" aria-pressed="false">Move</button>
+          <button type="button" data-tool="add" aria-pressed="false">Add</button>
+          <button type="button" data-tool="remove" aria-pressed="false">Remove</button>
+        </div>
+        <label class="check"><input type="checkbox" id="mirror"> Mirror</label>
+        <div class="seg">
+          <button type="button" id="undo">Undo</button>
+          <button type="button" id="redo">Redo</button>
+        </div>
+        <div class="swatches" id="swatches" role="radiogroup" aria-label="Glass to paint with"></div>
+        <label class="tint" title="Change the colour of the selected glass">
+          <input type="color" id="tint" aria-label="Change the colour of the selected glass"><span>Recolour</span>
+        </label>
+      </div>
+      <div class="bench-row day">
+        <label for="time">Daylight</label>
+        <input type="range" id="time" min="7" max="18" step="0.05">
+        <output id="timeOut" for="time"></output>
+        <button type="button" class="btn" id="play">Play the day</button>
+      </div>
+    </div>
+  </section>
+
+  <aside class="panel" aria-label="Design and make">
+    <header>
+      <h1>Quarrylight</h1>
+      <p>Draw with glass and daylight. Every piece is checked for cutting.</p>
+    </header>
+
+    <section aria-labelledby="h-window">
+      <h2 id="h-window">Window</h2>
+      <div class="shapes" id="shapes" role="group" aria-label="Window shape"></div>
+      <div class="field">
+        <label for="width">Finished width</label>
+        <span class="unit"><input type="number" id="width" min="10" max="200" step="1" inputmode="decimal"> cm</span>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-layout">
+      <h2 id="h-layout">Layout</h2>
+      <div class="chips" id="layouts" role="group" aria-label="Layout"></div>
+      <div class="field slide">
+        <label for="pieces">Pieces</label>
+        <input type="range" id="pieces" min="20" max="160" step="5">
+        <output id="piecesOut" for="pieces"></output>
+      </div>
+      <div class="field slide">
+        <label for="loose">Looseness</label>
+        <input type="range" id="loose" min="0" max="100" step="5">
+        <output id="looseOut" for="loose"></output>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn" id="vary">New variation</button>
+        <button type="button" class="btn" id="relax">Even out pieces</button>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-glass">
+      <h2 id="h-glass">Glass</h2>
+      <div class="palettes" id="palettes" role="group" aria-label="Glass palette"></div>
+    </section>
+
+    <section aria-labelledby="h-check">
+      <h2 id="h-check">Cut check</h2>
+      <p class="status" id="status" role="status"></p>
+      <button type="button" class="btn primary" id="repair">Fix weak pieces</button>
+      <div class="field">
+        <label for="minMm">Thinnest you can cut</label>
+        <span class="unit"><input type="number" id="minMm" min="3" max="40" step="1" inputmode="decimal"> mm</span>
+      </div>
+      <div class="field">
+        <label for="joint">Joined with</label>
+        <select id="joint">
+          <option value="lead">Lead came</option>
+          <option value="foil">Copper foil</option>
+        </select>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-list">
+      <h2 id="h-list">Cut list</h2>
+      <table>
+        <thead><tr><th scope="col">Glass</th><th scope="col">Pieces</th><th scope="col">Area, cm²</th></tr></thead>
+        <tbody id="cutRows"></tbody>
+        <tfoot id="cutFoot"></tfoot>
+      </table>
+      <p class="note" id="leadNote"></p>
+    </section>
+
+    <section aria-labelledby="h-export">
+      <h2 id="h-export">Take it away</h2>
+      <div class="exports">
+        <button type="button" class="btn primary" id="xPattern">Cutting pattern SVG</button>
+        <button type="button" class="btn" id="xRoom">Room PNG</button>
+        <button type="button" class="btn" id="xArt">Artwork SVG</button>
+        <button type="button" class="btn" id="xLink">Copy share link</button>
+      </div>
+      <p class="note">The pattern is true to size. Print at 100% and check the 100 mm bar before cutting.</p>
+    </section>
+  </aside>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
