@@ -1,0 +1,39 @@
+{
+  "title": "Servetide",
+  "tagline": "A kitchen timer that plans backwards, so every dish lands hot at the same moment.",
+  "problem": "Anyone cooking a roast or a holiday dinner juggles five dishes that each need different times, one oven that can only hold one temperature, and one pair of hands. Kitchen timers count each dish on its own and recipes assume they have the kitchen to themselves, so nobody tells you that the carrots, the gravy and the oven change all need you at 5:40. The result is cold potatoes, or a chicken that is still raw when the guests sit down.",
+  "audience": "Home cooks making more than two dishes at once, from a weeknight curry with sides to a full Christmas dinner.",
+  "solution": "Tell Servetide when you want to eat, how many shelves, rings and cooks you have, and what each dish needs. It works backwards from the serving time, finds an order that avoids clashes over hands, oven and hob, and prints a minute-by-minute run sheet. Cook mode then counts you through it, and if you fall behind it replans everything you have not started yet.",
+  "how_it_works": [
+    "Each dish is split into blocks: steps that must follow on directly stay together, while prep that can wait is free to move earlier.",
+    "Starting from the serving time, the scheduler places each block at the latest minute where hands, oven shelves and hob rings are all free.",
+    "Two dishes may share the oven only if their temperatures are within 10°C of each other; otherwise it leaves 10 minutes for the oven to change temperature.",
+    "It tries every order of placing the dishes (up to 720 orders, then a seeded swap search for bigger menus) and keeps the plan with the least cooling and the latest start.",
+    "It then reruns the plan with one extra cook, shelf or ring to find the real bottleneck in your kitchen.",
+    "When you push dinner back while cooking, anything already started is frozen in place and only the remaining steps are planned again."
+  ],
+  "features": [
+    "Dish-by-dish timeline that flips between the clashing 'every recipe for itself' version and the untangled plan",
+    "Station strips showing when your hands, oven and hob are busy, including the oven's temperature through the evening",
+    "Run sheet with every start, take-out, preheat and oven change, ready to tick off, copy or print",
+    "Cook mode with a countdown to the next job, running timers, optional chimes and a push-dinner-back button that replans",
+    "Rehearsal that plays the whole dinner in about a minute",
+    "Bottleneck finder that says what an extra cook, shelf or ring would save you",
+    "Ready-made menus, a library of common dishes, a full step editor, °C or °F, all saved on your device"
+  ],
+  "tech_highlights": [
+    "Reverse list scheduler that jumps straight past each conflict instead of testing every minute, so hundreds of orderings are solved while you type",
+    "Oven model with shelf capacity, temperature tolerance and changeover time, plus a greedy thermostat that makes the fewest temperature changes",
+    "One clock abstraction drives both the live kitchen and the sped-up rehearsal",
+    "Frozen-block replanning for delays, using the same solver as the original plan",
+    "Plain HTML, CSS and vanilla JavaScript with no libraries, network requests or images"
+  ],
+  "try_it": [
+    "Switch the timeline to 'Recipes alone' to see the clashes, then back to 'Servetide plan' to watch them untangle",
+    "Press Rehearse to play the whole Sunday roast in about a minute",
+    "While it runs, press 'Push dinner 5 min' and watch only the unstarted steps move",
+    "Load the Christmas dinner menu and read the bottleneck line, then add the oven shelf it asks for",
+    "Open a dish to change its steps, set your own serving time and print the run sheet"
+  ],
+  "linkedin_hook": "The hardest part of a roast dinner isn't cooking, it's scheduling: five dishes, one oven, one pair of hands, one deadline."
+}

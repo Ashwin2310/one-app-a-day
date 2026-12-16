@@ -232,5 +232,14 @@
     "category": "design",
     "path": "apps/2026-12-15/",
     "has_screenshot": true
+  },
+  {
+    "day": 27,
+    "date": "2026-12-16",
+    "title": "Servetide",
+    "tagline": "A kitchen timer that plans backwards, so every dish lands hot at the same moment.",
+    "category": "utility",
+    "path": "apps/2026-12-16/",
+    "has_screenshot": true
   }
 ]

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Servetide: every dish hot at the same moment</title>
+<meta name="description" content="A kitchen timer that plans backwards from dinner. Add your dishes, oven shelves and hob rings, and get one run sheet that lands everything hot together.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<header class="bar">
+  <h1 class="brand">Servetide</h1>
+  <div class="settings" id="settings">
+    <label class="serve-at">Dinner at <input type="time" id="serve" required></label>
+    <div class="stepper" role="group" aria-label="Cooks" data-key="cooks"></div>
+    <div class="stepper" role="group" aria-label="Oven shelves" data-key="shelves"></div>
+    <div class="stepper" role="group" aria-label="Hob rings" data-key="rings"></div>
+    <button type="button" class="plain" id="unit"></button>
+  </div>
+</header>
+
+<main>
+  <section class="cookbar" id="cookbar" aria-label="Cook mode" hidden>
+    <div class="cook-next">
+      <p class="cook-label" id="nextLabel"></p>
+      <p class="cook-count" id="nextCount"></p>
+      <p class="cook-what" id="nextWhat"></p>
+    </div>
+    <div class="cook-now">
+      <p class="cook-label" id="clockLabel"></p>
+      <ul class="timers" id="timers"></ul>
+    </div>
+    <div class="cook-actions">
+      <button type="button" class="primary" id="push">Push dinner 5 min</button>
+      <button type="button" id="pause">Pause</button>
+      <button type="button" id="sound" aria-pressed="false">Chimes off</button>
+      <button type="button" id="stop">Stop</button>
+    </div>
+  </section>
+
+  <div class="pass">
+    <section class="plan" aria-labelledby="headline">
+      <div class="plan-head">
+        <div>
+          <h2 id="headline" class="headline"></h2>
+          <p id="subline" class="subline"></p>
+        </div>
+        <div class="go" id="go">
+          <button type="button" class="primary" id="start">Start cooking</button>
+          <button type="button" id="rehearse">Rehearse in a minute</button>
+        </div>
+      </div>
+      <ul class="notes" id="notes"></ul>
+
+      <div class="view-row">
+        <div class="seg" role="group" aria-label="Timeline view">
+          <button type="button" id="viewNaive" aria-pressed="false">Recipes alone</button>
+          <button type="button" id="viewPlan" aria-pressed="true">Servetide plan</button>
+        </div>
+        <p class="clash" id="clash" aria-live="polite"></p>
+        <ul class="key" aria-label="Colour key">
+          <li class="hands">Hands</li><li class="oven">Oven</li><li class="hob">Hob</li><li class="rest">Resting</li>
+        </ul>
+      </div>
+
+      <div class="scroller" id="scroller" tabindex="0" role="region" aria-label="Dinner timeline">
+        <div class="chart" id="chart">
+          <div class="axis"><div></div><div class="ticks" id="ticks"></div></div>
+          <div class="lanes" id="lanes"></div>
+          <div class="strips" id="strips"></div>
+          <div class="overlay" aria-hidden="true"><div class="grid" id="grid"></div><div class="nowline" id="nowline" hidden></div></div>
+        </div>
+      </div>
+      <p class="bottleneck" id="bottleneck"></p>
+    </section>
+
+    <section class="ticket" aria-labelledby="ticketTitle">
+      <div class="paper">
+        <div class="ticket-head">
+          <h2 id="ticketTitle">Run sheet</h2>
+          <p id="ticketSub"></p>
+        </div>
+        <ol id="sheet" class="sheet" tabindex="0" aria-label="Jobs in order"></ol>
+        <div class="ticket-foot">
+          <button type="button" id="copy">Copy</button>
+          <button type="button" id="print">Print</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="menu" id="menu" aria-labelledby="menuTitle">
+    <div class="menu-head">
+      <h2 id="menuTitle">On the menu</h2>
+      <label>Load a menu
+        <select id="loadMenu"></select>
+      </label>
+      <label>Add a dish
+        <select id="addDish"></select>
+      </label>
+    </div>
+    <p class="locked" id="locked" hidden>The menu is locked while you cook. Stop to edit it.</p>
+    <div class="cards" id="cards"></div>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toastText"></span><button type="button" id="toastUndo" hidden>Undo</button></div>
+</body>
+</html>
