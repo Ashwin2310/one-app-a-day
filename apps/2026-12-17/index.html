@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signalnook: find the best spot for your router</title>
+<meta name="description" content="Draw your home, see how Wi-Fi spills through the walls, and find the best spot for your router before you buy a mesh kit.">
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <h1>Signalnook</h1>
+  <div class="top-actions">
+    <label class="field"><span>Plan</span>
+      <select id="template">
+        <option value="" hidden>My plan</option>
+        <option value="flat">Two-bed flat</option>
+        <option value="garden">House and garden office</option>
+        <option value="office">Small office</option>
+        <option value="blank-s">Blank, 12 × 7.5 m</option>
+        <option value="blank-m">Blank, 16 × 10 m</option>
+        <option value="blank-l">Blank, 20 × 12.5 m</option>
+      </select>
+    </label>
+    <button type="button" id="undo" class="quiet">Undo</button>
+    <button type="button" id="redo" class="quiet">Redo</button>
+    <button type="button" id="share" class="quiet">Copy link</button>
+    <button type="button" id="png" class="quiet">Save PNG</button>
+  </div>
+</header>
+
+<main>
+  <section class="stage" aria-label="Floor plan">
+    <div class="verdict" aria-live="polite">
+      <h2 id="headline">Checking every spot…</h2>
+      <p id="subline">&nbsp;</p>
+    </div>
+
+    <div class="bar">
+      <div class="seg" id="tools" role="group" aria-label="Tool">
+        <button type="button" data-tool="move">Move</button>
+        <button type="button" data-tool="draw">Draw</button>
+        <button type="button" data-tool="device">Device</button>
+        <button type="button" data-tool="room">Room</button>
+        <button type="button" data-tool="erase">Erase</button>
+      </div>
+      <div class="seg" id="layers" role="group" aria-label="Map shown">
+        <button type="button" data-layer="signal">Signal</button>
+        <button type="button" data-layer="spots">Best spots</button>
+      </div>
+    </div>
+    <div class="options" id="options"></div>
+
+    <div class="plan" id="plan">
+      <canvas id="heat" aria-hidden="true"></canvas>
+      <svg id="overlay" tabindex="0" role="application" aria-describedby="plan-help" aria-label="Floor plan editor"></svg>
+    </div>
+    <p id="plan-help" class="sr">Use the arrow keys to move the cursor and Enter to use the current tool. Tab reaches the router, the line socket and each device, which also move with the arrow keys.</p>
+
+    <div class="legend" id="legend"></div>
+    <div class="budget" id="budget"></div>
+  </section>
+
+  <aside class="side" aria-label="Results and limits">
+    <section aria-labelledby="h-choices">
+      <h3 id="h-choices">Move it or buy something?</h3>
+      <div id="choices"></div>
+      <p class="fine" id="searched"></p>
+    </section>
+
+    <section aria-labelledby="h-devices">
+      <h3 id="h-devices">What each device gets</h3>
+      <ul id="devices" class="devices"></ul>
+    </section>
+
+    <section aria-labelledby="h-limits" class="limits">
+      <h3 id="h-limits">Your limits</h3>
+      <div class="row">
+        <span id="band-label">Wi-Fi band</span>
+        <div class="seg" id="bands" role="group" aria-labelledby="band-label">
+          <button type="button" data-band="2.4">2.4</button>
+          <button type="button" data-band="5">5</button>
+          <button type="button" data-band="6">6 GHz</button>
+        </div>
+      </div>
+      <div class="row">
+        <label for="cable">Cable from socket</label>
+        <input type="range" id="cable" min="1" max="30" step="1">
+        <output id="cable-out" for="cable"></output>
+      </div>
+      <label class="check"><input type="checkbox" id="wall-only"> Must stand against a wall</label>
+      <label class="check"><input type="checkbox" id="has-node"> I already have a mesh node</label>
+    </section>
+  </aside>
+</main>
+
+<footer>
+  <details>
+    <summary>How far to trust this</summary>
+    <p>This is an estimate for one floor. It assumes a typical home router and average losses for each material, and it ignores reflections, neighbours' networks and how old your devices are. Real readings can differ by 5 to 10 dB. Comparisons between spots are more reliable than any single number, so try the suggested place with a long cable before you drill.</p>
+    <p>The score is 60% devices (do they get the signal they need, with the worst one counted extra) and 40% coverage of the floor. Cable runs are measured along the floor and through doorways.</p>
+  </details>
+</footer>
+<div id="toast" class="toast" role="status"></div>
+</body>
+</html>

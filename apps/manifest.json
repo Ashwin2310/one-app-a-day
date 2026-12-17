@@ -241,5 +241,14 @@
     "category": "utility",
     "path": "apps/2026-12-16/",
     "has_screenshot": true
+  },
+  {
+    "day": 28,
+    "date": "2026-12-17",
+    "title": "Signalnook",
+    "tagline": "Draw your home, see Wi-Fi spill through the walls, find the router's best spot.",
+    "category": "problem-solving",
+    "path": "apps/2026-12-17/",
+    "has_screenshot": true
   }
 ]
