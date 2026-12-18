@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Marblewake: a marbling tray that exports vector paper</title>
+<meta name="description" content="Float ink, pull combs, and export real marbled paper patterns as crisp vector art. Every pull stays editable.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#tray">Skip to the tray</a>
+<header class="top">
+  <div class="brand">
+    <h1>Marblewake</h1>
+    <p>Float ink, pull combs, keep every step editable.</p>
+  </div>
+  <div class="actions">
+    <button type="button" id="undo">Undo</button>
+    <button type="button" id="redo">Redo</button>
+    <span class="gap"></span>
+    <button type="button" id="copyLink">Copy link</button>
+    <button type="button" id="saveSvg">Save SVG</button>
+    <span class="join">
+      <label class="sr" for="pngSize">PNG size</label>
+      <select id="pngSize"></select>
+      <button type="button" id="savePng" class="primary">Save PNG</button>
+    </span>
+  </div>
+</header>
+
+<main class="bench">
+  <section class="panel tools" aria-labelledby="toolsHead">
+    <h2 id="toolsHead">Tools</h2>
+    <div class="tool-grid" id="toolGrid" role="group" aria-label="Choose a tool"></div>
+    <p class="hint" id="toolHint"></p>
+    <div id="fields"></div>
+    <button type="button" id="applyTool" class="primary wide"></button>
+  </section>
+
+  <section class="stage" aria-label="Marbling tray">
+    <div class="rim">
+      <div class="tray" id="trayBox">
+        <canvas id="sheet" aria-hidden="true"></canvas>
+        <canvas id="tray" tabindex="0" role="application" aria-label="Marbling tray. Drag to use the current tool. With the keyboard, arrow keys move the tool and Enter applies it."></canvas>
+        <p class="empty" id="empty" hidden>The tray is clear. Sprinkle some ink or choose a pattern.</p>
+      </div>
+    </div>
+    <div class="timeline">
+      <button type="button" id="replay">Replay</button>
+      <label class="sr" for="scrub">Show the sheet after step</label>
+      <input type="range" id="scrub" min="0" max="1" step="1">
+      <output id="scrubOut" for="scrub"></output>
+      <label class="sheet-pick">Sheet
+        <select id="sheetPick"></select>
+      </label>
+    </div>
+    <h2 class="strip-head" id="patHead">Patterns</h2>
+    <div class="patterns" id="patterns" role="group" aria-labelledby="patHead"></div>
+  </section>
+
+  <div class="side">
+    <section class="panel" aria-labelledby="inkHead">
+      <h2 id="inkHead">Inks</h2>
+      <div class="inks" id="inks"></div>
+      <label class="row">Ink set
+        <select id="inkSet"></select>
+      </label>
+    </section>
+    <section class="panel recipe" aria-labelledby="recHead">
+      <h2 id="recHead">Recipe</h2>
+      <p class="hint">Select a step to change it. Later steps are recalculated.</p>
+      <ol id="recipe"></ol>
+      <div class="pair">
+        <button type="button" id="reshuffle">Reshuffle drops</button>
+        <button type="button" id="clear">Clear tray</button>
+      </div>
+    </section>
+  </div>
+</main>
+
+<section class="paper" aria-labelledby="paperHead">
+  <h2 id="paperHead">On paper</h2>
+  <div class="mocks">
+    <figure><canvas id="mockBook" width="760" height="560" role="img" aria-label="Your sheet on the cover of a quarter-bound book"></canvas><figcaption>Quarter-bound book</figcaption></figure>
+    <figure><canvas id="mockEnvelope" width="760" height="560" role="img" aria-label="Your sheet lining an open envelope"></canvas><figcaption>Lined envelope</figcaption></figure>
+    <figure><canvas id="mockPhone" width="760" height="560" role="img" aria-label="Your sheet as a phone wallpaper"></canvas><figcaption>Phone wallpaper</figcaption></figure>
+  </div>
+</section>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

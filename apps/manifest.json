@@ -250,5 +250,14 @@
     "category": "problem-solving",
     "path": "apps/2026-12-17/",
     "has_screenshot": true
+  },
+  {
+    "day": 29,
+    "date": "2026-12-18",
+    "title": "Marblewake",
+    "tagline": "Float ink, pull combs, and export real marbled paper patterns as crisp vector art.",
+    "category": "design",
+    "path": "apps/2026-12-18/",
+    "has_screenshot": true
   }
 ]

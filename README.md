@@ -2,10 +2,11 @@
 
 A new single-page web app every day: algorithms and in-browser AI, creative design tools, and everyday utilities with extra features. Each one comes with a write-up explaining the problem and how the app solves it.
 
-**[Browse the live gallery](https://ashwin2310.github.io/one-app-a-day/)** · 28 apps so far
+**[Browse the live gallery](https://ashwin2310.github.io/one-app-a-day/)** · 29 apps so far
 
 | Day | Date | App | Category | Links |
 |---:|---|---|---|---|
+| 29 | 2026-12-18 | **Marblewake**<br><sub>Float ink, pull combs, and export real marbled paper patterns as crisp vector art.</sub> | 🎨 Design | [Demo](https://ashwin2310.github.io/one-app-a-day/apps/2026-12-18/) · [Write-up](apps/2026-12-18/README.md) |
 | 28 | 2026-12-17 | **Signalnook**<br><sub>Draw your home, see Wi-Fi spill through the walls, find the router's best spot.</sub> | 🧠 Problem solving / AI | [Demo](https://ashwin2310.github.io/one-app-a-day/apps/2026-12-17/) · [Write-up](apps/2026-12-17/README.md) |
 | 27 | 2026-12-16 | **Servetide**<br><sub>A kitchen timer that plans backwards, so every dish lands hot at the same moment.</sub> | 🛠️ Utility | [Demo](https://ashwin2310.github.io/one-app-a-day/apps/2026-12-16/) · [Write-up](apps/2026-12-16/README.md) |
 | 26 | 2026-12-15 | **Quarrylight**<br><sub>Design a stained glass window, watch it light a room, then print the cutting pattern.</sub> | 🎨 Design | [Demo](https://ashwin2310.github.io/one-app-a-day/apps/2026-12-15/) · [Write-up](apps/2026-12-15/README.md) |
